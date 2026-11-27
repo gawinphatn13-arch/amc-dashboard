@@ -12,7 +12,8 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="ใบเสนอราคา">
     <script src="https://cdn.tailwindcss.com"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <!-- v1.12: ล็อกเวอร์ชัน Alpine ที่ทดสอบแล้ว + integrity (เดิม 3.x.x เปลี่ยนเองได้โดยไม่ deploy) · ถ้าเปลี่ยนเวอร์ชันต้องคำนวณ integrity ใหม่ ไม่งั้นแอปจะไม่ทำงาน -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.17.5/dist/cdn.min.js" integrity="sha384-FYLKjwG3aohNhNZoVG8sY/5ntunm+MqylL90Q+rT3OM7AwV9/BKFjk/RjoIpIgsI" crossorigin="anonymous"></script>
     <style>
         @page { margin: 10mm; }
         body { font-family: 'Sarabun', sans-serif; }
@@ -175,7 +176,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-3">
                     <div>
                         <label class="block text-sm mb-1" x-text="lang === 'th' ? 'ประเภทสินค้า' : 'Product Type'"></label>
-                        <select x-model="productType" @change="spec = (productType === 'mgalzn' ? 'CS-B' : 'SGCC'); coating = (productType === 'mgalzn' ? 'ZM60' : 'G60'); if(productType === 'mgalzn') spangleType = 'Zero'; calculatePrice()" class="w-full border p-2.5 rounded bg-blue-50 font-bold">
+                        <select x-model="productType" @change="onProductTypeChange()" class="w-full border p-2.5 rounded bg-blue-50 font-bold">
                             <option value="galvanized" x-text="L('Galvanized (สังกะสี)', 'Galvanized (GI)')"></option>
                             <option value="mgalzn">Mg-Al-Zn</option>
                         </select>
@@ -202,7 +203,12 @@
                     </div>
                     <div>
                         <label class="block text-sm mb-1" x-text="lang === 'th' ? 'เกรดเหล็ก' : 'Steel Grade'"></label>
-                        <select x-model="spec" @change="calculatePrice" class="w-full border p-2.5 rounded">
+                        <select x-model="spec" @change="calculatePrice" class="w-full border p-2.5 rounded" :class="gradeOk(productType, spec) ? '' : 'border-red-500 bg-red-50 text-red-700 font-bold'">
+                            <!-- v1.12: ค่าที่ไม่ใช่เกรดของประเภทสินค้านี้ (มาจากรายการเก่า/รายการที่ผิด) แสดงเป็นตัวเลือกเตือน ไม่ให้จอโชว์เกรดอื่นแทน -->
+                            <!-- x-for + key ตามค่า: ค่าผิดเปลี่ยนเป็นค่าผิดอีกตัว -> สร้าง option ใหม่ที่ถูกเลือก (ช่องต้องแสดงค่าจริงเสมอ) -->
+                            <template x-for="v in (gradeOk(productType, spec) ? [] : [spec])" :key="'bad:' + v">
+                                <option :value="v" disabled selected x-text="'⚠ ' + (v || '-') + L(' — ไม่ใช่เกรดของ ', ' — not a ') + (productType === 'mgalzn' ? 'Mg-Al-Zn' : 'GI') + L(' เลือกใหม่', ' grade, choose again')"></option>
+                            </template>
                             <template x-for="(extra, name) in pricingData[productType].specs" :key="name">
                                 <option :value="name" :selected="name === spec" x-text="name + ' (+' + extra + ' ฿)'"></option>
                             </template>
@@ -229,33 +235,16 @@
                 </div>
 
                 <label class="block text-sm mb-1 mt-2" x-text="lang === 'th' ? 'สารเคลือบ (Coating Mass)' : 'Coating Mass'"></label>
-                <select x-model="coating" @change="calculatePrice" class="w-full border p-2.5 rounded mb-3">
-                    <optgroup label="Galvanized (Z/G)" x-show="productType === 'galvanized'">
-                        <option value="Z60" x-text="getCoatingLabel('Z60')"></option>
-                        <option value="Z80" x-text="getCoatingLabel('Z80')"></option>
-                        <option value="Z100" x-text="getCoatingLabel('Z100')"></option>
-                        <option value="Z120" x-text="getCoatingLabel('Z120')"></option>
-                        <option value="Z140" x-text="getCoatingLabel('Z140')"></option>
-                        <option value="Z180" x-text="getCoatingLabel('Z180')"></option>
-                        <option value="Z200" x-text="getCoatingLabel('Z200')"></option>
-                        <option value="Z220" x-text="getCoatingLabel('Z220')"></option>
-                        <option value="Z250" x-text="getCoatingLabel('Z250')"></option>
-                        <option value="Z275" x-text="getCoatingLabel('Z275')"></option>
-                        <option value="G01" x-text="getCoatingLabel('G01')"></option>
-                        <option value="G30" x-text="getCoatingLabel('G30')"></option>
-                        <option value="G40" x-text="getCoatingLabel('G40')"></option>
-                        <option value="G60" x-text="getCoatingLabel('G60')"></option>
-                        <option value="G90" x-text="getCoatingLabel('G90')"></option>
-                    </optgroup>
-                    <optgroup label="Mg-Al-Zn (ZM)" x-show="productType === 'mgalzn'">
-                        <option value="ZM60" x-text="getCoatingLabel('ZM60')"></option>
-                        <option value="ZM90" x-text="getCoatingLabel('ZM90')"></option>
-                        <option value="ZM120" x-text="getCoatingLabel('ZM120')"></option>
-                        <option value="ZM150" x-text="getCoatingLabel('ZM150')"></option>
-                        <option value="ZM180" x-text="getCoatingLabel('ZM180')"></option>
-                        <option value="ZM210" x-text="getCoatingLabel('ZM210')"></option>
-                        <option value="ZM220" x-text="getCoatingLabel('ZM220')"></option>
-                        <option value="ZM275" x-text="getCoatingLabel('ZM275')"></option>
+                <!-- v1.12: มีเฉพาะ coating ของประเภทสินค้าที่เลือก (สร้างจากตารางราคา)
+                     ห้ามซ่อน option/optgroup ด้วย x-show หรือ CSS: พิมพ์ตัวอักษรบนคอม หรือเมนูเลือกบนมือถือ ยังเลือกตัวที่ซ่อนได้ (ที่มาของรายการ GI + ZM60) -->
+                <select x-model="coating" @change="calculatePrice" class="w-full border p-2.5 rounded mb-3" :class="coatingCodes(productType).indexOf(coating) < 0 ? 'border-red-500 bg-red-50 text-red-700 font-bold' : ''">
+                    <template x-for="v in (coatingCodes(productType).indexOf(coating) < 0 ? [coating] : [])" :key="'bad:' + v">
+                        <option :value="v" disabled selected x-text="'⚠ ' + (v || '-') + L(' — ไม่ใช่ coating ของ ', ' — not a ') + (productType === 'mgalzn' ? 'Mg-Al-Zn' : 'GI') + L(' เลือกใหม่', ' coating, choose again')"></option>
+                    </template>
+                    <optgroup :label="productType === 'mgalzn' ? 'Mg-Al-Zn (ZM)' : 'Galvanized (Z/G)'">
+                        <template x-for="c in coatingCodes(productType)" :key="c">
+                            <option :value="c" :selected="c === coating" x-text="getCoatingLabel(c)"></option>
+                        </template>
                     </optgroup>
                 </select>
 
@@ -291,7 +280,10 @@
                 <div class="grid grid-cols-2 gap-3 mb-3 mt-4 border-t pt-4">
                     <div>
                         <label class="block text-sm mb-1">Spangle</label>
-                        <select x-model="spangleType" @change="calculatePrice" class="w-full border p-2.5 rounded">
+                        <select x-model="spangleType" @change="calculatePrice" class="w-full border p-2.5 rounded" :class="spangleOk ? '' : 'border-red-500 bg-red-50 text-red-700 font-bold'">
+                            <template x-for="v in (spangleOk ? [] : [spangleType])" :key="'bad:' + v">
+                                <option :value="v" disabled selected x-text="'⚠ ' + (v || '-') + L(' — ไม่ใช่ spangle ของ ', ' — not a ') + (productType === 'mgalzn' ? 'Mg-Al-Zn' : 'GI') + L(' เลือกใหม่', ' spangle, choose again')"></option>
+                            </template>
                             <template x-if="productType === 'galvanized'">
                                 <option value="Minimize" :selected="spangleType === 'Minimize'">Minimize (+0 ฿)</option>
                             </template>
@@ -454,6 +446,11 @@
                     <span class="font-bold" x-text="L('⚠ ค่าบวกเพิ่ม USD/ตัน ไม่เท่ากัน: ', '⚠ USD/ton extra differs: ')"></span><span x-text="extraMismatchText"></span>
                     <span x-show="!savedNo" x-text="L(' — ถ้าลืมใส่ กด 🔧 แก้สเปก ที่รายการนั้น', ' — if one was forgotten, use 🔧 Edit spec on that item')"></span>
                 </div>
+                <!-- v1.12: เตือนบนจอเมื่อมีรายการที่ coating / เกรด ไม่ตรงประเภทสินค้า (ไม่พิมพ์ · ไม่แก้ข้อความบนใบให้เอง) -->
+                <div id="specProblemBanner" x-show="specProblems.length" class="no-print mb-2 bg-red-50 border border-red-500 text-red-800 rounded p-2 text-xs">
+                    <span class="font-bold" x-text="specProblemsBlock ? L('⛔ สเปกไม่ตรงประเภทสินค้า: ', '⛔ Spec does not match the product type: ') : L('⚠ สเปกไม่อยู่ในตารางราคา: ', '⚠ Spec is not in the price table: ')"></span><span x-text="specProblemText"></span>
+                    <span x-text="specProblemHint()"></span>
+                </div>
                 <!-- v1.7: ตารางแยกคอลัมน์ตาม feedback ลูกค้า (หัวข้อประเภทสินค้า + ขนาด / สลิต / สเปก) -->
                 <table class="w-full mb-6 border-collapse table-fixed text-xs">
                     <colgroup><col style="width: 5%"><col style="width: 15%"><col style="width: 10%"><col><col style="width: 8%"><col style="width: 13%"><col style="width: 17%"></colgroup>
@@ -484,6 +481,7 @@
                                     <div><span x-text="specText(item)"></span> <span x-show="item.edited && !savedNo" class="no-print ml-1 text-[10px] leading-tight bg-amber-100 text-amber-800 rounded px-1 whitespace-nowrap" x-text="L('แก้ไขแล้ว', 'edited')"></span></div>
                                     <div x-show="packagingText(item)" class="text-gray-700" x-text="packagingText(item)"></div>
                                     <template x-if="item.additionalDetails"><div class="text-gray-600 italic whitespace-pre-line" x-text="item.additionalDetails"></div></template>
+                                    <div x-show="lineSpecIssue(item)" class="spec-line-flag no-print text-[10px] leading-tight mt-1 text-red-700 font-bold" x-text="lineSpecIssue(item)"></div>
                                     <div class="no-print text-[10px] leading-tight mt-1" :class="extraGroups.flagged.indexOf(item.uid) >= 0 ? 'text-orange-600 font-bold' : 'text-gray-400'" x-text="lineMetaText(item)"></div>
                                 </td>
                                 <td class="border px-1.5 py-2 text-center align-top" x-text="item.qty.toFixed(2)"></td>
@@ -777,11 +775,11 @@
             </div>
         </div>
 
-        <div class="no-print grid grid-cols-2 md:grid-cols-7 gap-3 mb-3">
+        <div class="no-print grid grid-cols-2 md:grid-cols-6 gap-3 mb-3">
             <template x-if="seesAllSpecs">
                 <div class="col-span-2 md:col-span-1">
                     <label class="block text-xs mb-1" x-text="L('พนักงานขาย', 'Salesperson')"></label>
-                    <select x-model="specFilter.salesCode" @change="rebuildSpec()" class="w-full border p-2 rounded">
+                    <select x-model="specFilter.salesCode" @change="specFilter.customer = ''; rebuildSpec()" class="w-full border p-2 rounded">
                         <option value="" x-text="L('ทุกคน', 'Everyone')"></option>
                         <template x-for="o in specSalesOptions()" :key="o.code"><option :value="o.code" x-text="o.name" :selected="o.code === specFilter.salesCode"></option></template>
                     </select>
@@ -825,9 +823,20 @@
                     <option value="all" x-text="L('ทุกสถานะ', 'All statuses')"></option>
                 </select>
             </div>
+        </div>
+        <!-- v1.13: เลือกลูกค้าจาก dropdown (รายชื่อตามตัวกรองด้านบน) + ช่องค้นหาเดิมสำหรับเกรด / หน้ากว้าง / เลขที่ใบ -->
+        <div class="no-print grid grid-cols-2 md:grid-cols-3 gap-3 mb-3">
+            <div class="col-span-2">
+                <label class="block text-xs mb-1" x-text="L('ลูกค้า', 'Customer')"></label>
+                <!-- ตัวเลือกสร้างด้วย x-for จากข้อมูล (ไม่ซ่อน option ด้วย CSS) · ลูกค้าที่เลือกอยู่ในรายการเสมอ -->
+                <select x-model="specFilter.customer" @change="rebuildSpec()" class="w-full border p-2 rounded" :class="specFilter.customer ? 'bg-blue-50 font-bold text-blue-900' : ''">
+                    <option value="" x-text="L('ลูกค้าทั้งหมด', 'All customers') + ' (' + specSum.customerOptions.length + L(' ราย)', ')')"></option>
+                    <template x-for="c in specSum.customerOptions" :key="c.key"><option :value="c.key" x-text="c.name" :selected="c.key === specFilter.customer"></option></template>
+                </select>
+            </div>
             <div class="col-span-2 md:col-span-1">
                 <label class="block text-xs mb-1" x-text="L('ค้นหา', 'Search')"></label>
-                <input type="search" x-model="specFilter.q" @input.debounce.300ms="rebuildSpec()" :placeholder="L('ลูกค้า / เกรด / หน้ากว้าง', 'Customer / grade / width')" class="w-full border p-2 rounded">
+                <input type="search" x-model="specFilter.q" @input.debounce.300ms="rebuildSpec()" :placeholder="L('เกรด / หน้ากว้าง / เลขที่ใบ', 'Grade / width / quotation no.')" class="w-full border p-2 rounded">
             </div>
         </div>
 
@@ -859,7 +868,7 @@
                         <tbody>
                             <template x-for="g in specSum.overview" :key="g.code">
                                 <tr class="hover:bg-gray-50">
-                                    <td class="border p-1.5 font-bold"><button type="button" class="no-print underline text-blue-700" @click="specFilter.salesCode = g.code; rebuildSpec()" x-text="g.name"></button><span class="hidden print:inline" x-text="g.name"></span></td>
+                                    <td class="border p-1.5 font-bold"><button type="button" class="no-print underline text-blue-700" @click="specFilter.salesCode = g.code; specFilter.customer = ''; rebuildSpec()" x-text="g.name"></button><span class="hidden print:inline" x-text="g.name"></span></td>
                                     <td class="border p-1.5 text-right" x-text="g.nCustomers"></td>
                                     <td class="border p-1.5 text-right" x-text="g.nDeals"></td>
                                     <td class="border p-1.5 text-right text-green-700 font-bold" x-text="specFmtTon(g.by.won)"></td>
@@ -1184,7 +1193,7 @@
     </div>
 
     <script>
-        // ===== AMC Quotation App v1.11 (2026-10-14) — ใบ Export ไม่พิมพ์ยอดรวมบาท · v1.10ขนาดสลิตแบบแถว (ขนาด + ตัน) · จำภาษาที่เลือก + เก็บตกสองภาษา · v1.9 ค่าบวกเพิ่ม USD ค้างไว้ทั้งใบ + แสดง Base/บวก/ส่วนลดบนจอ + ความกว้างต้องมากกว่า 0 · v1.8 โลโก้ตามบริษัทผู้ออกใบเสนอราคา · v1.7 ตารางรายการแบบใหม่ (ประเภทสินค้า · Thickness x Width · Slit · Spec) · v1.6 แก้ไขรายการทีละบรรทัด (ส่วนลด/ปริมาณ/สเปก) + ยอด USD = ตัน × ราคา/ตันบนใบ · v1.5 ตำแหน่งเจ้าหน้าที่จัดซื้อต่างประเทศ (ดูหน้าสรุปสเปกอย่างเดียว) · v1.4 ภาพรวมการใช้เหล็ก · v1.3 ฉบับแก้ไข (Rev.) + สถานะดีล =====
+        // ===== AMC Quotation App v1.13 (2026-11-26) — หน้าสรุปสเปก: dropdown เลือกลูกค้า (คู่กับช่องค้นหา) · v1.12 coating / เกรด ต้องเป็นของประเภทสินค้า (ช่อง Coating มีเฉพาะของประเภทนั้น · ห้ามเพิ่ม/บันทึกรายการที่ไม่ตรง · ความหนานอกตารางต้องยืนยัน) · v1.11 ใบ Export ไม่พิมพ์ยอดรวมบาท · v1.10ขนาดสลิตแบบแถว (ขนาด + ตัน) · จำภาษาที่เลือก + เก็บตกสองภาษา · v1.9 ค่าบวกเพิ่ม USD ค้างไว้ทั้งใบ + แสดง Base/บวก/ส่วนลดบนจอ + ความกว้างต้องมากกว่า 0 · v1.8 โลโก้ตามบริษัทผู้ออกใบเสนอราคา · v1.7 ตารางรายการแบบใหม่ (ประเภทสินค้า · Thickness x Width · Slit · Spec) · v1.6 แก้ไขรายการทีละบรรทัด (ส่วนลด/ปริมาณ/สเปก) + ยอด USD = ตัน × ราคา/ตันบนใบ · v1.5 ตำแหน่งเจ้าหน้าที่จัดซื้อต่างประเทศ (ดูหน้าสรุปสเปกอย่างเดียว) · v1.4 ภาพรวมการใช้เหล็ก · v1.3 ฉบับแก้ไข (Rev.) + สถานะดีล =====
         // ตั้งค่าลิงก์เซิร์ฟเวอร์: Apps Script Web App URL (ลงท้ายด้วย /exec) — ดู README-quotation-setup.md
         const API_URL_DEFAULT = "https://script.google.com/macros/s/AKfycbyohqqAPMNIEE71C43qzhBemI5v76fGFcinmVieIIMNn0wXtX-6fIGOIPX1tl-bKMXV/exec";
         const API_URL = (function () { try { return localStorage.getItem('amcQuoteApiUrl') || API_URL_DEFAULT; } catch (e) { return API_URL_DEFAULT; } })();
@@ -1307,6 +1316,50 @@
                 packagingLabel: inp.packagingType,
                 exportTerm: inp.customerSegment === 'Export' ? inp.exportTerm : ''
             };
+        }
+
+        // ===== v1.12 coating / เกรด / spangle ต้องเป็นของประเภทสินค้านั้น (ใบ STC23112026-1: รายการ GI แต่ coating เป็น ZM60) =====
+        // computePrice() ยังคิดรหัสที่ไม่อยู่ในตารางเป็น +0 และรายงาน missing เหมือนเดิม (ใบเก่าเปิดแล้วราคาเท่าเดิม) — ด่านตรวจอยู่ที่ฟังก์ชันชุดนี้
+        const PRODUCT_DEFAULTS = { galvanized: { spec: 'SGCC', coating: 'G60', spangleType: 'Minimize' }, mgalzn: { spec: 'CS-B', coating: 'ZM60', spangleType: 'Zero' } };
+        function ptKey(pt) { return pt === 'mgalzn' ? 'mgalzn' : 'galvanized'; }   // ประเภทที่ไม่รู้จัก = GI (เหมือน computePrice)
+        const COATING_CODES = {};
+        ['galvanized', 'mgalzn'].forEach(pt => {   // รหัส coating = คีย์ในตารางราคา (รวมทุกช่วงความหนา ลำดับตามตาราง)
+            const out = [];
+            pricingData[pt].coatingMatrix.forEach(r => Object.keys(r).forEach(k => { if (k !== 'range' && k !== 'extraThickness' && out.indexOf(k) < 0) out.push(k); }));
+            COATING_CODES[pt] = out;
+        });
+        function coatingCodes(pt) { return COATING_CODES[ptKey(pt)]; }
+        // รหัสต้องตรงตัวกับตารางราคา (เหมือนที่ computePrice ค้น) — รหัสที่มีช่องว่าง/ตัวพิมพ์ต่าง ราคาจะคิด +0 จึงถือว่าไม่ถูก
+        function gradeOk(pt, g) { const s = String(g == null ? '' : g); return s !== '' && Object.prototype.hasOwnProperty.call(pricingData[ptKey(pt)].specs, s); }
+        function tableThicknessRange(pt) { const m = pricingData[ptKey(pt)].coatingMatrix; return [m[0].range[0], m[m.length - 1].range[1]]; }
+        const SPANGLES = { galvanized: ['Minimize', 'Zero'], mgalzn: ['Zero'] };   // ตัวเลือกที่ช่อง Spangle มีให้เลือกจริง
+        // -> [{ field: 'coating'|'spec'|'spangle', value, foreign }]   foreign = เป็นรหัสของอีกประเภทสินค้า (ผิดแน่นอน) · false = ไม่อยู่ในตารางราคาใดเลย
+        // spangleType: undefined/null = ไม่ตรวจ spangle (รายการจากใบเก่าที่อ่านข้อความผิวไม่ออก)
+        function specIssues(inp) {
+            inp = inp || {};
+            const pt = ptKey(inp.productType), other = pt === 'mgalzn' ? 'galvanized' : 'mgalzn', out = [];
+            const norm = v => String(v).trim().toLowerCase();
+            const inOther = (list, v) => norm(v) !== '' && list.some(x => norm(x) === norm(v));   // "ของอีกประเภทสินค้า" เทียบแบบไม่สนช่องว่าง/ตัวพิมพ์ (รหัสที่พิมพ์เองในชีต)
+            const c = String(inp.coating == null ? '' : inp.coating), g = String(inp.spec == null ? '' : inp.spec);
+            if (coatingCodes(pt).indexOf(c) < 0) out.push({ field: 'coating', value: c, foreign: inOther(coatingCodes(other), c) });
+            if (!gradeOk(pt, g)) out.push({ field: 'spec', value: g, foreign: inOther(Object.keys(pricingData[other].specs), g) });
+            if (inp.spangleType !== undefined && inp.spangleType !== null) {
+                const sp = String(inp.spangleType);
+                if (SPANGLES[pt].indexOf(sp) < 0) out.push({ field: 'spangle', value: sp, foreign: inOther(SPANGLES[other], sp) });   // Mg-Al-Zn มีแค่ Zero
+            }
+            return out;
+        }
+        // ตรวจจากข้อความที่พิมพ์บนใบ (ประเภท / เกรด / coating ของรายการ)
+        // spangle ที่พิมพ์ = คำแรกของข้อความผิว (Minimize / Zero) · ข้อความแบบเก่าที่อ่านไม่ออก (เช่น "Regular spangle") ไม่ตรวจ · ไม่มีข้อความผิว -> ใช้ค่าที่กรอก
+        function itemSpangle(it) {
+            const t = String(it.surfaceLabel == null ? '' : it.surfaceLabel).split(',')[0].trim();
+            if (/^minimi[sz]/i.test(t)) return 'Minimize';
+            if (/^zero/i.test(t)) return 'Zero';
+            return t ? undefined : (it.input && it.input.spangleType != null ? it.input.spangleType : undefined);
+        }
+        function itemSpecIssues(it) { return specIssues({ productType: it.productType, spec: it.spec, coating: it.coating, spangleType: itemSpangle(it) }); }
+        function docSpecIssues(items) {   // ทุกบรรทัดของใบ (รวมที่ติดมากับ Rev./สำเนา) -> [{ no, uid, issues }] เฉพาะบรรทัดที่มีปัญหา
+            return (items || []).map((it, i) => ({ no: i + 1, uid: it ? it.uid : undefined, issues: it ? itemSpecIssues(it) : [] })).filter(x => x.issues.length);
         }
 
         // ---- v1.7 ตารางรายการบนเอกสาร: No. | Thickness x Width | Slit | Spec | Q'ty | Unit Price | Amount ----
@@ -1615,7 +1668,7 @@
         function emptyBy() { return { won: 0, open: 0, stale: 0, lost: 0, cancelled: 0 }; }
 
         /* rows = บรรทัดสินค้าจาก specSummary (ล่าสุดก่อน, มีฉบับที่ถูกแทนที่ cur:false ปนมาได้)
-           o = {from,to,type,q,salesCode,status('active'|'won'|'open'|'stale'|'lost'|'all'),today}
+           o = {from,to,type,q,customer(คีย์ลูกค้าจาก dropdown),salesCode,status('active'|'won'|'open'|'stale'|'lost'|'all'),today}
            นับเฉพาะฉบับล่าสุดของแต่ละดีล (cur) · ฉบับเก่าใช้แค่หา "พบครั้งแรก"/ชื่อสะกด/ลูกค้าเงียบ
            คืน {kpi, overview, groups(พนักงานขาย→ลูกค้า→สเปก), widths, matrices, gradeCoat, surfPack, staleDeals} */
         function buildSpecSummary(rows, o) {
@@ -1657,12 +1710,20 @@
             const hit = r => qNum !== null
                 ? (r.w === qNum || r.t === qNum || (r.grade + ' ' + r.coating).toLowerCase().includes(qn))
                 : ((r.customer + ' ' + nameOf[r.ck] + ' ' + r.no + ' ' + r.root + ' ' + r.grade + ' ' + r.coating).toLowerCase().includes(qn) || (qk && r.ck.includes(qk)));
-            const base = all.filter(r => r.cur && (!o.salesCode || r.salesCode === o.salesCode)
+            // pool = ตัวกรองพนักงานขาย / ประเภท / ช่วงเวลา · base = pool + ข้อความค้นหา + ลูกค้าที่เลือกใน dropdown (v1.13: o.customer = คีย์ลูกค้า ck)
+            const pool = all.filter(r => r.cur && (!o.salesCode || r.salesCode === o.salesCode)
                 && (!o.type || o.type === 'all' || r.type === o.type)
-                && (!o.from || (r.date && r.date >= o.from)) && (!o.to || (r.date && r.date <= o.to))
-                && (!qn || hit(r)));
+                && (!o.from || (r.date && r.date >= o.from)) && (!o.to || (r.date && r.date <= o.to)));
+            const base = pool.filter(r => (!qn || hit(r)) && (!o.customer || r.ck === o.customer));
             const allowed = STATUS_SETS[o.status] || STATUS_SETS.active;
             const f = base.filter(r => allowed.indexOf(r.st) >= 0);                     // ตามตัวกรองสถานะ (ค่าเริ่มต้น = ปิดการขาย + ระหว่างเสนอ)
+            // v1.13 รายชื่อใน dropdown ลูกค้า: ลูกค้าที่มีข้อมูลตามตัวกรองอื่น (ไม่ขึ้นกับข้อความค้นหา) เรียงตามชื่อหลัก (ไม่นับ บริษัท/บจก./หจก.)
+            // ลูกค้าที่เลือกอยู่ต้องอยู่ในรายการเสมอ แม้ไม่มีข้อมูลตามตัวกรอง — ช่องต้องแสดงค่าที่เลือกจริง
+            const custSet = {};
+            pool.forEach(r => { if (allowed.indexOf(r.st) >= 0) custSet[r.ck] = 1; });
+            if (o.customer && Object.prototype.hasOwnProperty.call(nameOf, o.customer)) custSet[o.customer] = 1;
+            const customerOptions = Object.keys(custSet).map(k => ({ key: k, name: nameOf[k] }))
+                .sort((a, b) => ((a.key === '__none__') - (b.key === '__none__')) || a.key.localeCompare(b.key, 'th') || cmp(a.name, b.name));
             // ใบล่าสุด = วันที่ล่าสุด เท่ากันใช้แถวที่ใหม่กว่า (ข้อมูลเรียงล่าสุดก่อน)
             const takeLatest = (s, r) => { if (r.date > s.last || (r.date === s.last && r.i < s.lastI)) { s.last = r.date; s.lastI = r.i; s.lastNo = r.no; } };
             const addBy = (by, r) => { if (by[r.st] !== undefined) by[r.st] += r.qty; };
@@ -1850,7 +1911,7 @@
                 wonDeals, lostDeals, cancelledDeals: dealsIn(base, ['cancelled']), openDeals: dealsIn(base, ['open']), staleDeals: dealsIn(base, ['stale']),
                 winRate: wonDeals + lostDeals ? wonDeals / (wonDeals + lostDeals) : null, baseLines: base.length,
                 dupOpen: groups.reduce((n, g) => n + g.customers.reduce((m, c) => m + c.specs.filter(s => s.dupOpen).length, 0), 0) };
-            return { kpi, overview, groups, widths, matrices, gradeCoat, surfPack, bigPicture, staleDeals, today, since30, staleSince };
+            return { kpi, overview, groups, widths, matrices, gradeCoat, surfPack, bigPicture, staleDeals, customerOptions, today, since30, staleSince };
         }
 
         function quotationApp() {
@@ -1874,7 +1935,7 @@
                 isMobile: /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent),
                 // ===== หน้าสรุปสเปกลูกค้า =====
                 specRows: [], specSum: buildSpecSummary([], {}), specLoading: false, specError: '', specFromCache: false, specMeta: null, specLoadedFor: '',
-                specFilter: { preset: '12m', from: '', to: '', type: 'all', q: '', salesCode: '', status: 'active' }, specPrint: 'all',
+                specFilter: { preset: '12m', from: '', to: '', type: 'all', q: '', customer: '', salesCode: '', status: 'active' }, specPrint: 'all',   // customer = คีย์ลูกค้าที่เลือกใน dropdown (v1.13)
                 customerNames: [], customerNamesTried: false,
                 sessionGen: 0,   // เปลี่ยนทุกครั้งที่ login/logout: ผลโหลดที่มาถึงหลังเปลี่ยนผู้ใช้จะถูกทิ้ง ไม่ให้ข้อมูลค้างไปถึงคนถัดไป
                 dataGen: 0,      // เปลี่ยนเมื่อบทบาท/รุ่นหลังบ้านเปลี่ยน (ไม่กระทบการบันทึกที่ค้างอยู่)
@@ -2028,7 +2089,7 @@
                     this.chainView = null; this.statusDialog = null; this.specFilter.status = 'active';
                     this.historyFilter = { salesCode: '', month: '', q: '', latestOnly: true, status: 'all' };
                     this.specRows = []; this.specSum = buildSpecSummary([], {}); this.specMeta = null; this.specLoadedFor = ''; this.specError = ''; this.specFromCache = false;
-                    this.specFilter.salesCode = ''; this.specFilter.q = ''; this.customerNames = []; this.customerNamesTried = false;
+                    this.specFilter.salesCode = ''; this.specFilter.q = ''; this.specFilter.customer = ''; this.customerNames = []; this.customerNamesTried = false;
                     this.newQuotation(); this.salesName = ''; this.activeTab = 'form';
                 },
                 clearLocalCaches(code) {   // แคชในเครื่องทั้งรูปแบบเก่า (v1.2) และใหม่ (v1.3)
@@ -2068,9 +2129,13 @@
                 },
                 rebuildSpec() {
                     const f = this.specFilter;
-                    this.specSum = buildSpecSummary(this.specRows, { from: f.from, to: f.to, type: f.type, q: f.q, status: f.status,   // เซลล์: กรองเป็นรหัสตัวเองซ้ำอีกชั้น
+                    const build = () => buildSpecSummary(this.specRows, { from: f.from, to: f.to, type: f.type, q: f.q, customer: f.customer, status: f.status,   // เซลล์: กรองเป็นรหัสตัวเองซ้ำอีกชั้น
                         salesCode: this.seesAllSpecs ? f.salesCode : (this.user ? this.user.code : '__none__'), today: localToday() });
+                    let sum = build();
+                    if (f.customer && !sum.customerOptions.some(c => c.key === f.customer)) { f.customer = ''; sum = build(); }   // v1.13 ลูกค้าที่เลือกไม่มีในข้อมูลแล้ว (โหลดใหม่/เปลี่ยนผู้ใช้) -> กลับเป็นลูกค้าทั้งหมด
+                    this.specSum = sum;
                 },
+                specCustomerName() { const c = this.specFilter.customer ? this.specSum.customerOptions.find(x => x.key === this.specFilter.customer) : null; return c ? c.name : ''; },
                 async loadSpecSummary(force) {
                     if (!this.user) return;
                     if (this.specFilter.preset !== 'custom') this.setSpecPreset(this.specFilter.preset, true);   // เผื่อเปิดแอปค้างข้ามวัน
@@ -2118,6 +2183,7 @@
                     const type = f.type === 'galvanized' ? 'GI' : (f.type === 'mgalzn' ? 'Mg-Al-Zn' : this.L('ทุกประเภท', 'all types'));
                     return this.L('ขอบเขต: ', 'Scope: ') + this.specScopeName() + ' · ' + this.L('ช่วงเวลา: ', 'Period: ') + period + ' · ' + type
                         + ' · ' + this.L('สถานะ: ', 'Status: ') + this.specStatusFilterLabel(f.status)
+                        + (f.customer ? ' · ' + this.L('ลูกค้า: ', 'Customer: ') + this.specCustomerName() : '')
                         + (f.q ? ' · ' + this.L('ค้นหา: ', 'Search: ') + f.q : '') + ' · ' + this.L('พิมพ์โดย ', 'Printed by ') + (this.user ? this.user.name : '')
                         + ' · ' + fmtDateShort(localToday()) + ' · ' + this.L('ข้อมูลภายใน · นับเฉพาะฉบับล่าสุดของแต่ละดีล', 'Internal · latest version of each deal only');
                 },
@@ -2346,6 +2412,12 @@
                                     'USD totals now use qty × printed unit price (as customers calculate): previous ' + this.formatCurrencyNoDecimals(oldUsd) + ' → this version ' + this.formatCurrency(newUsd) + ' USD'));
                             }
                             if (qtyFixed.length) notes.push(this.L('ปริมาณที่มีทศนิยมเกิน 2 ตำแหน่ง ปัดเป็นค่าที่พิมพ์บนใบเดิมแล้ว — กรุณาตรวจ:\n', 'Quantities with more than 2 decimals were set to the value printed on the previous version — please check:\n') + qtyFixed.join('\n'));
+                            const sp0 = docSpecIssues(loaded);                     // v1.12 ใบเดิมมีบรรทัดที่ coating / เกรด ไม่ตรงประเภทสินค้า -> แจ้งทันที (ต้องแก้ก่อนบันทึก)
+                            if (sp0.length) notes.push(sp0.some(p => p.issues.some(x => x.foreign))   // ข้อความเดียวกับแถบเตือน: รหัสของอีกประเภท = ต้องแก้ก่อนบันทึก · รหัสนอกตาราง = ถามยืนยันตอนบันทึก
+                                ? this.L('⛔ สเปกไม่ตรงประเภทสินค้า — ', '⛔ Spec does not match the product type — ') + this.specProblemLines(sp0) +
+                                    this.L('\nกด 🔧 แก้สเปก ทีละรายการ แล้วเลือก coating / เกรด ให้ถูกก่อนบันทึก (บันทึกไม่ได้จนกว่าจะแก้)', '\nUse 🔧 Edit spec on each line and choose the right coating / grade — saving is blocked until fixed')
+                                : this.L('⚠ สเปกไม่อยู่ในตารางราคา — ', '⚠ Spec is not in the price table — ') + this.specProblemLines(sp0) +
+                                    this.L('\nระบบจะถามยืนยันตอนบันทึก · ถ้าจะแก้ กด 🔧 แก้สเปก ที่รายการนั้น', '\nYou will be asked to confirm on save · to correct it, use 🔧 Edit spec on those lines'));
                             this.revNotice = notes.join('\n');
                         }
                         this.items = loaded;
@@ -2521,6 +2593,39 @@
                     parts.push(this.L('ส่วนลด ', 'discount ') + (m.discountUnit === 'USD' ? m.discount + ' USD' : this.formatCurrency(m.discount) + this.L(' บาท', ' THB')));
                     return parts.join(' · ');
                 },
+                // ===== v1.12 coating / เกรด / spangle ต้องเป็นของประเภทสินค้า =====
+                onProductTypeChange() {   // ผู้ใช้เปลี่ยนประเภทสินค้า -> เกรด / coating / spangle กลับค่าเริ่มต้นของประเภทนั้น (เรียกจาก @change เท่านั้น — applyForm ไม่เรียก)
+                    Object.assign(this, PRODUCT_DEFAULTS[ptKey(this.productType)]);
+                    this.calculatePrice();
+                },
+                get spangleOk() { return !specIssues(this).some(x => x.field === 'spangle'); },                     // กติกาเดียวกับด่านเพิ่ม/อัปเดตรายการ (ค่าที่ช่อง Spangle มีให้เลือกจริง)
+                get specProblems() { return docSpecIssues(this.items); },                                            // ทุกบรรทัดของใบ (รวมที่ติดมากับ Rev./สำเนา)
+                get specProblemsBlock() { return this.specProblems.some(p => p.issues.some(x => x.foreign)); },     // มีรหัสของอีกประเภทสินค้า -> ห้ามบันทึก
+                issueText(si) {
+                    const show = v => v === '' ? '-' : (v !== v.trim() ? '"' + v + '"' : v);                       // รหัสที่มีช่องว่างติดมา แสดงในเครื่องหมายคำพูดให้เห็น
+                    return si.map(x => (x.field === 'coating' ? 'coating ' : (x.field === 'spec' ? this.L('เกรด ', 'grade ') : 'spangle ')) + show(String(x.value)) +
+                        (x.foreign ? this.L(' (ของอีกประเภทสินค้า)', ' (other product type)') : this.L(' (ไม่มีในตารางราคา)', ' (not in the price table)'))).join(', ');
+                },
+                specProblemHint() {   // ข้อความท้ายแถบเตือน: ทำอะไรต่อได้ (ขึ้นกับว่าใบบันทึกแล้วหรือยัง / แก้ได้ไหม / เป็นฉบับล่าสุดไหม)
+                    if (!this.savedNo) return this.specProblemsBlock ? this.L(' — กด 🔧 แก้สเปก ที่รายการนั้น · บันทึกไม่ได้จนกว่าจะแก้', ' — use 🔧 Edit spec on those lines · saving is blocked until fixed')
+                        : this.L(' — ระบบจะถามยืนยันตอนบันทึก · ถ้าจะแก้ กด 🔧 แก้สเปก ที่รายการนั้น', ' — you will be asked to confirm on save · to correct it, use 🔧 Edit spec on those lines');
+                    const m = this.docMeta;
+                    if (m && !m.cur) return this.L(' — ฉบับนี้ถูกแทนที่แล้ว (พิมพ์ซ้ำได้ตามเดิม) · ตรวจฉบับล่าสุดของดีล', ' — this version was superseded (reprints unchanged) · check the latest version of the deal');
+                    if (m && this.hasFeature('revise') && this.canEditDeal(m)) return this.L(' — ใบนี้บันทึกแล้ว (พิมพ์ซ้ำได้ตามเดิม) · ถ้าต้องแก้ ให้ออกฉบับแก้ไข (Rev.) แล้วกด 🔧 แก้สเปก ทีละรายการ', ' — already saved (reprints unchanged) · to correct it, issue a revision (Rev.) and use 🔧 Edit spec on each line');
+                    return this.L(' — ใบนี้บันทึกแล้ว (พิมพ์ซ้ำได้ตามเดิม) · ถ้าต้องแก้ ให้เจ้าของดีลออกฉบับแก้ไข (Rev.)', ' — already saved (reprints unchanged) · to correct it, the deal owner must issue a revision (Rev.)');
+                },
+                specProblemLines(sp) {   // รวมบรรทัดที่ปัญหาเดียวกันไว้ด้วยกัน: "รายการ 1, 2, 3: coating ZM60 (ของอีกประเภทสินค้า)"
+                    const groups = [];
+                    sp.forEach(p => {
+                        const text = this.issueText(p.issues);
+                        let g = groups.find(x => x.text === text);
+                        if (!g) { g = { text, nos: [] }; groups.push(g); }
+                        g.nos.push(p.no);
+                    });
+                    return groups.map(g => this.L('รายการ ', 'Item ') + g.nos.join(', ') + ': ' + g.text).join(' · ');
+                },
+                get specProblemText() { return this.specProblemLines(this.specProblems); },
+                lineSpecIssue(it) { const si = itemSpecIssues(it); return si.length ? (si.some(x => x.foreign) ? '⛔ ' : '⚠ ') + productTypeLabel(it.productType) + ' + ' + this.issueText(si) : ''; },
                 onFormModeChange() {   // เปลี่ยน Segment / อัตรา: ถ้าหน่วยส่วนลดเปลี่ยน (บาท <-> USD) ล้างส่วนลดในฟอร์ม
                     if (this.usdDiscountMode !== this.lastDiscMode) { this.discountPerTon = 0; this.discountUsd = 0; this.lastDiscMode = this.usdDiscountMode; }
                     this.calculatePrice();
@@ -2574,6 +2679,12 @@
                 checkItemForm() {
                     if (!(Number(this.thickness) > 0)) { alert(this.L('กรุณากรอกความหนา (ต้องมากกว่า 0)', 'Please enter the thickness (must be above 0)')); return false; }
                     if (!(Number(this.width) > 0)) { alert(this.L('กรุณากรอกความกว้าง (ต้องมากกว่า 0)\nความกว้างใช้พิมพ์บนใบ (Thickness x Width) และใช้คิดค่าบวกหน้ากว้าง 491–580 มม.', 'Please enter the width (must be above 0)\nIt is printed on the quotation (Thickness x Width) and used for the 491–580 mm width extra')); return false; }
+                    const si = specIssues(this);                                     // v1.12 coating / เกรด / spangle ต้องเป็นของประเภทสินค้านี้ (เดิมแค่เตือนและคิดส่วนเพิ่มเป็น 0)
+                    if (si.length) {
+                        alert(this.L('เพิ่ม/อัปเดตรายการไม่ได้: ', 'Cannot add/update the item: ') + productTypeLabel(this.productType) + ' + ' + this.issueText(si) + '\n' +
+                            this.L('เลือก coating / เกรด / spangle ของประเภทสินค้านี้ก่อน (ช่องที่มีกรอบแดง)', 'Choose a coating / grade / spangle of this product type first (the box with the red border)'));
+                        return false;
+                    }
                     if (this.edgeType === '250') {                                   // v1.10 Slit edge: ตันมาจากแถวขนาดสลิต
                         const v = validateSlitRows(this.slitRows, this.width);
                         if (!v.ok) { alert(this.slitErrorText(v)); return false; }
@@ -2586,6 +2697,11 @@
                         return false;
                     }
                     if (!(this.calculatedPrice > 0)) { alert(this.L('ราคาสุทธิต้องมากกว่า 0 — ตรวจราคา Base และส่วนลด', 'Net price must be above 0 — check base price and discount')); return false; }
+                    if (this.priceMissing.indexOf('thickness') >= 0) {             // v1.12 ความหนาไม่ตรงช่วงใดในตารางราคา -> ส่วนเพิ่มความหนา + coating ถูกคิดเป็น 0 (ยืนยันก่อน ไม่ห้าม)
+                        const tr = tableThicknessRange(this.productType);
+                        if (!confirm(this.L('ความหนา ' + this.thickness + ' มม. ไม่ตรงกับช่วงความหนาใดในตารางราคา (ตารางมี ' + tr[0].toFixed(2) + '–' + tr[1].toFixed(2) + ' มม. ทศนิยม 2 ตำแหน่ง)\nระบบจะคิดส่วนเพิ่ม/ส่วนลดตามความหนา และส่วนเพิ่ม coating เป็น 0 บาท — ราคาอาจไม่ถูกต้อง\nถ้าพิมพ์ความหนาผิด กด "ยกเลิก" แล้วแก้ก่อน\n\nยืนยันใช้ราคานี้?',
+                            'Thickness ' + this.thickness + ' mm does not match any thickness band in the price table (' + tr[0].toFixed(2) + '–' + tr[1].toFixed(2) + ' mm, 2 decimals)\nThe thickness extra/discount and the coating extra will be counted as 0 — the price may be wrong\nIf the thickness is a typo, press Cancel and correct it\n\nUse this price?'))) return false;
+                    }
                     if (this.customerSegment === 'Export' && !hasRate(this.exchangeRate) && !this.exportThbOk) {
                         if (!confirm(this.L('ใบนี้ยังไม่ได้กรอกอัตราแลกเปลี่ยน — รายการ Export จะคิดเป็นบาท และส่วนลดเป็นบาท/ตัน\nถ้าจะเสนอราคาเป็น USD ให้กด "ยกเลิก" แล้วกรอกอัตราแลกเปลี่ยนก่อน\n\nยืนยันเสนอราคาเป็นบาท?',
                             'No exchange rate yet — this Export item will be priced in THB with a THB/ton discount.\nTo quote in USD, press Cancel and enter the rate first.\n\nQuote in THB?'))) return false;
@@ -2812,7 +2928,15 @@
                     if (this.isSaving) return;
                     if (Date.now() - this.editClosedAt < 700) return;      // คลิกต่อเนื่องหลังปิดการแก้รายการ
                     if (this.editBusy) { alert(this.L('กำลังแก้ไขรายการอยู่ — กด "ใช้ค่านี้"/"อัปเดตรายการ" หรือยกเลิกการแก้ไขก่อนบันทึก', 'An item is being edited — apply or cancel it before saving')); return; }
-                    if (!this.commitRate()) return;            // อัตราที่กรอกแต่ยังไม่ยืนยัน -> คิดรายการ Export ใหม่ก่อน
+                    const sp = this.specProblems;              // v1.12 ตรวจทุกบรรทัด (รวมที่ติดมากับ Rev./สำเนา): coating / เกรด ต้องเป็นของประเภทสินค้า
+                    if (this.specProblemsBlock) {
+                        alert(this.L('บันทึกไม่ได้ — สเปกไม่ตรงประเภทสินค้า:\n', 'Cannot save — the spec does not match the product type:\n') + this.specProblemText + '\n\n' +
+                            this.L('กด 🔧 แก้สเปก ที่รายการนั้น แล้วเลือก coating / เกรด ของประเภทสินค้าให้ถูก', 'Use 🔧 Edit spec on those lines and choose a coating / grade of the right product type'));
+                        return;
+                    }
+                    if (!this.commitRate()) return;            // อัตราที่กรอกแต่ยังไม่ยืนยัน -> คิดรายการ Export ใหม่ก่อน (ถ้าบันทึกไม่ได้ ต้องรู้ก่อนถามยืนยันข้ออื่น)
+                    if (sp.length && !confirm(this.L('มีรายการที่ coating / เกรด ไม่อยู่ในตารางราคา (ส่วนเพิ่มคิดเป็น 0):\n', 'Some lines use a coating / grade that is not in the price table (extra counted as 0):\n') + this.specProblemText + '\n\n' +
+                        this.L('ยืนยันบันทึกตามนี้?', 'Save as is?'))) return;
                     if (this.extraGroups.mismatch && !confirm(this.L('ค่าบวกเพิ่ม USD/ตัน ของรายการ Export ไม่เท่ากัน:\n' + this.extraMismatchText + '\n\nถ้าเผลอลืมใส่ ให้กด "ยกเลิก" แล้วใช้ 🔧 แก้สเปก ที่รายการนั้น\nยืนยันบันทึกตามนี้?',
                         'The USD/ton extra differs between Export items:\n' + this.extraMismatchText + '\n\nIf one was forgotten, press Cancel and use 🔧 Edit spec on that item.\nSave as is?'))) return;
                     this.items = stampUsd(this.items, this.exchangeRate);   // ประทับ USD ที่พิมพ์ลงในรายการ (เปิดดู/พิมพ์ซ้ำได้ตัวเลขเดิม)
