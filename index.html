@@ -107,7 +107,7 @@
     <div class="sub">อัตราแลกเปลี่ยน · ราคาสังกะสี · ราคาเหล็ก · ราคาอะลูมิเนียม · ราคาแมกนีเซียม · ราคาแร่เหล็ก · ถ่านหินโค้ก · ราคาน้ำมันดิบ · สรุปข่าวตลาดโลหะ — สำหรับ Asia Metal (AMC)</div>
   </div>
   <div class="meta">
-    ข้อมูล ณ <b id="snapDate">11 ธ.ค. 2026</b><br>
+    ข้อมูล ณ <b id="snapDate">14 ธ.ค. 2026</b><br>
     <span id="metaMode">อัปเดตค่าได้เอง · บันทึกอัตโนมัติ</span>
     <div class="toolbar" style="justify-content:flex-end">
       <button onclick="saveAll()">💾 บันทึกค่าที่แก้</button>
@@ -118,7 +118,7 @@
 
 <main>
   <div class="note">
-    <b>ข้อมูลชุดนี้ดึงสด</b> จาก BOT, LME, metal.com (SMM), Trading Economics และ investing.com (WTI) เมื่อ <b>11 ธ.ค. 2026</b> (<b style="color:var(--green)">LME Zinc / Aluminium / Aluminium Alloy = data valid for 10 ธ.ค. 2026</b>, <b style="color:var(--green)">FX BOT = as of 9 ธ.ค. 2026 (ธปท. ยังไม่มีชุดใหม่)</b>, <b style="color:var(--green)">TE Iron Ore = Dec 10 · Coking Coal = Dec 10 · Magnesium = Dec 10, 2026</b>, <b style="color:var(--green)">SMM Zn / Slab / HRC / GZ = การประเมิน Dec 10, 2026</b>, SMM A00/PB Fines/Billet/Scrap/CA/CR = 24–25 มิ.ย., WTI = 20 มิ.ย. (ไม่ได้อยู่ในรอบอัปเดตนี้))
+    <b>ข้อมูลชุดนี้ดึงสด</b> จาก BOT, LME, metal.com (SMM), Trading Economics และ investing.com (WTI) เมื่อ <b>14 ธ.ค. 2026</b> (<b style="color:var(--green)">SMM Zn / Slab / HRC / GZ = การประเมิน Dec 14, 2026</b>, <b style="color:var(--green)">TE Magnesium = Dec 14, 2026</b>, LME Zinc / Aluminium = ยังเป็น data valid for 11 ธ.ค. 2026 (LME ยังไม่ออกชุดใหม่), LME Aluminium Alloy = หน้าเว็บไม่มีข้อมูล คงค่าเดิม, FX BOT = ยังเป็น as of 11 ธ.ค. 2026, TE Iron Ore / Coking Coal = Dec 11, SMM A00/PB Fines/Billet/Scrap/CA/CR = 24–25 มิ.ย., WTI = 20 มิ.ย. (ไม่ได้อยู่ในรอบอัปเดตนี้))
     คอลัมน์ <b style="color:var(--thb)">THB</b>, USD, CNY คำนวณอัตโนมัติจากอัตรา BOT ด้านบน<span class="edit-hint"> —
     แก้ <b>ราคาฐาน</b> (ช่องที่ขีดเส้นใต้) หรือ <b>อัตรา FX</b> แล้วทุกคอลัมน์อัปเดตทันที จากนั้นกด “บันทึกค่าที่แก้”</span>
   </div>
@@ -132,30 +132,30 @@
   <div class="grid g3">
     <div class="card">
       <div class="lbl clk" onclick="openChart('fx_usd','USD / THB','บาท ต่อ 1 ดอลลาร์สหรัฐ')">USD / THB <span class="cicon">📈</span></div>
-      <div class="val fxr" data-k="fx_usd" contenteditable="true">34.0318</div>
+      <div class="val fxr" data-k="fx_usd" contenteditable="true">34.1792</div>
       <div class="unit">บาท ต่อ 1 ดอลลาร์สหรัฐ · Average Selling Rate</div>
       <div class="src">ที่มา: <a href="https://www.bot.or.th/th/statistics/exchange-rate.html" target="_blank">ธปท. (BOT)</a></div>
     </div>
     <div class="card">
       <div class="lbl clk" onclick="openChart('fx_eur','EUR / THB','บาท ต่อ 1 ยูโร')">EUR / THB <span class="cicon">📈</span></div>
-      <div class="val fxr" data-k="fx_eur" contenteditable="true">37.0480</div>
+      <div class="val fxr" data-k="fx_eur" contenteditable="true">36.9618</div>
       <div class="unit">บาท ต่อ 1 ยูโร · Average Selling Rate</div>
       <div class="src">ที่มา: <a href="https://www.bot.or.th/th/statistics/exchange-rate.html" target="_blank">ธปท. (BOT)</a></div>
     </div>
     <div class="card">
       <div class="lbl clk" onclick="openChart('fx_cny','CNY / THB','บาท ต่อ 1 หยวน')">CNY / THB <span class="cicon">📈</span></div>
-      <div class="val fxr" data-k="fx_cny" contenteditable="true">5.1198</div>
+      <div class="val fxr" data-k="fx_cny" contenteditable="true">5.1394</div>
       <div class="unit">บาท ต่อ 1 หยวน · Average Selling Rate</div>
       <div class="src">ที่มา: <a href="https://www.bot.or.th/th/statistics/exchange-rate.html" target="_blank">ธปท. (BOT)</a></div>
     </div>
     <div class="card">
       <div class="lbl clk" onclick="openChart('fx_usdcny','USD / CNY','หยวน ต่อ 1 ดอลลาร์สหรัฐ (cross rate)')">USD / CNY <span class="cicon">📈</span></div>
-      <div class="val fxr" data-k="fx_usdcny" contenteditable="true">6.6471</div>
+      <div class="val fxr" data-k="fx_usdcny" contenteditable="true">6.6504</div>
       <div class="unit">หยวน ต่อ 1 ดอลลาร์ · cross rate คำนวณจากอัตราขาย BOT (USD/THB ÷ CNY/THB)</div>
       <div class="src">ที่มา: คำนวณจาก <a href="https://www.bot.or.th/th/statistics/exchange-rate.html" target="_blank">ธปท. (BOT)</a></div>
     </div>
   </div>
-  <div class="updt">✓ <b style="color:var(--green)">FX รอบ 11 ธ.ค. 2026 (BOT as of 09 December 2026 — ยังเป็นชุดเดียวกับรอบก่อน)</b> · ฐาน Average Selling Rate: USD 34.0318 · EUR 37.0480 · CNY 5.1198 · USD/CNY cross 6.6471 · อัตราซื้อ sight bill: USD 33.6377 · EUR 36.3263 · CNY 5.0099 · ไม่เปลี่ยนจากรอบก่อน (10 ธ.ค.)</div>
+  <div class="updt">✓ <b>FX รอบ 14 ธ.ค. 2026 — BOT ยังแสดงชุด as of 11 December 2026 (เท่ารอบก่อน)</b> · ฐาน Average Selling Rate: USD 34.1792 · EUR 36.9618 · CNY 5.1394 · USD/CNY cross 6.6504 · อัตราซื้อ sight bill: USD 33.7786 · EUR 36.2382 · CNY 5.0266 · ไม่เปลี่ยนจากรอบ 12 ธ.ค.</div>
 
   <!-- ZINC -->
   <h2><span class="bar"></span>ราคาสังกะสี (Zinc)</h2>
@@ -170,29 +170,29 @@
     </thead>
     <tbody>
       <tr data-cur="USD" data-unit="/tonne">
-        <td class="prod" onclick="openChart('lme_zn_cash','LME Zinc (Cash · official offer)','USD/tonne')"><b>LME Zinc</b> (Cash · official offer) <span class="cur-pill" style="color:#9bf0d0;border-color:#2a5c47">อ้างอิงหลัก</span> <span class="chgpos" style="font-size:11px">▲1.33%</span> <span class="cicon">📈</span></td>
-        <td class="num"><span class="base" data-k="lme_zn_cash" contenteditable="true">3,550.00</span></td>
+        <td class="prod" onclick="openChart('lme_zn_cash','LME Zinc (Cash · official offer)','USD/tonne')"><b>LME Zinc</b> (Cash · official offer) <span class="cur-pill" style="color:#9bf0d0;border-color:#2a5c47">อ้างอิงหลัก</span> <span class="chgpos" style="font-size:11px">0.00%</span> <span class="cicon">📈</span></td>
+        <td class="num"><span class="base" data-k="lme_zn_cash" contenteditable="true">3,495.00</span></td>
         <td><span class="cur-pill">USD</span></td>
         <td class="num o-usd"></td><td class="num o-cny"></td><td class="num o-thb"></td>
         <td><a href="https://www.lme.com/metals/non-ferrous/lme-zinc#Summary" target="_blank">LME ↗</a></td>
       </tr>
       <tr data-cur="USD" data-unit="/tonne">
-        <td class="prod" onclick="openChart('lme_zn','LME Zinc (3-month, closing)','USD/tonne')"><b>LME Zinc</b> (3-month, closing) <span class="chgneg" style="font-size:11px">▼2.58%</span> <span class="cicon">📈</span></td>
-        <td class="num"><span class="base" data-k="lme_zn" contenteditable="true">3,457.00</span></td>
+        <td class="prod" onclick="openChart('lme_zn','LME Zinc (3-month, closing)','USD/tonne')"><b>LME Zinc</b> (3-month, closing) <span class="chgpos" style="font-size:11px">0.00%</span> <span class="cicon">📈</span></td>
+        <td class="num"><span class="base" data-k="lme_zn" contenteditable="true">3,476.50</span></td>
         <td><span class="cur-pill">USD</span></td>
         <td class="num o-usd"></td><td class="num o-cny"></td><td class="num o-thb"></td>
         <td><a href="https://www.lme.com/metals/non-ferrous/lme-zinc#Summary" target="_blank">LME ↗</a></td>
       </tr>
       <tr data-cur="USD" data-unit="/tonne">
-        <td class="prod" onclick="openChart('smm_zn','SMM 0# Zinc Ingot (Shanghai)','USD/tonne')"><b>SMM 0# Zinc Ingot</b> (Shanghai · USD pricing) <span class="chgpos" style="font-size:11px">▲0.23%</span> <span class="cicon">📈</span></td>
-        <td class="num"><span class="base" data-k="smm_zn" contenteditable="true">3,568.43</span></td>
+        <td class="prod" onclick="openChart('smm_zn','SMM 0# Zinc Ingot (Shanghai)','USD/tonne')"><b>SMM 0# Zinc Ingot</b> (Shanghai · USD pricing) <span class="chgpos" style="font-size:11px">▲0.40%</span> <span class="cicon">📈</span></td>
+        <td class="num"><span class="base" data-k="smm_zn" contenteditable="true">3,540.00</span></td>
         <td><span class="cur-pill">USD</span></td>
         <td class="num o-usd"></td><td class="num o-cny"></td><td class="num o-thb"></td>
         <td><a href="https://www.metal.com/zinc/201102250173" target="_blank">metal.com ↗</a></td>
       </tr>
     </tbody>
   </table>
-  <div class="updt">✓ <b style="color:var(--green)">LME Zinc รอบ 11 ธ.ค. 2026 (data valid for 10 Dec 2026)</b> — <b>Cash (offer) 3,550.00 (bid 3,549.00) ▲1.33%</b> จาก 3,503.50 · 3-month closing 3,457.00 ▼2.58% vs รอบก่อน (10 ธ.ค.) · Cash − 3M (official offer 3,550.00 / 3,535.00 = +15.00; vs closing 3,457.00 = +93.00) → backwardation ทั้งสองแบบ (รอบก่อน +6.00 / −45.00) · <b style="color:var(--green)">SMM 0# Zinc = 3,568.43 ▲0.23% (การประเมิน Dec 10, 2026 · วันต่อวันตาม SMM)</b> สูง 3,575.93 / ต่ำ 3,560.92 · เท่ารอบก่อน (SMM ยังไม่ออกการประเมิน Dec 11)</div>
+  <div class="updt">✓ <b>LME Zinc รอบ 14 ธ.ค. 2026 — LME ยังแสดง data valid for 11 Dec 2026 (เท่ารอบก่อน)</b> — Cash (offer) 3,495.00 (bid 3,494.00) · 3-month closing 3,476.50 · Cash − 3M (official offer 3,495.00 / 3,470.00 = +25.00; vs closing 3,476.50 = +18.50) → backwardation · <b style="color:var(--green)">SMM 0# Zinc = 3,540.00 ▲0.40% (การประเมิน Dec 14, 2026 · วันต่อวันตาม SMM · +14.05)</b> สูง 3,547.50 / ต่ำ 3,532.51 · จาก 3,525.95 รอบก่อน · Inventory กวางตุ้ง: SMM (14 ธ.ค.) ระบุสต็อกกวางตุ้งต่ำกว่า 6,000 ตัน ของสปอตยังตึง</div>
 
   <!-- STEEL -->
   <h2><span class="bar"></span>ราคาเหล็ก (Steel — Slab / HRC / Galvanized / Flat Products)</h2>
@@ -214,22 +214,22 @@
         <td><a href="https://www.metal.com/steel-billet/202601160001" target="_blank">metal.com ↗</a></td>
       </tr>
       <tr data-cur="USD" data-unit="/mt">
-        <td class="prod" onclick="openChart('st_hr1','HRC SMM-GS-HR-001 (FOB Tianjin)','USD/tonne')"><b>SMM-GS-HR-001</b> · HRC Q235B 3.0×1250×C — FOB Tianjin <span class="chgneg" style="font-size:11px">▼0.21%</span> <span class="cicon">📈</span></td>
-        <td class="num"><span class="base" data-k="st_hr1" contenteditable="true">480</span></td>
+        <td class="prod" onclick="openChart('st_hr1','HRC SMM-GS-HR-001 (FOB Tianjin)','USD/tonne')"><b>SMM-GS-HR-001</b> · HRC Q235B 3.0×1250×C — FOB Tianjin <span class="chgneg" style="font-size:11px">▼0.42%</span> <span class="cicon">📈</span></td>
+        <td class="num"><span class="base" data-k="st_hr1" contenteditable="true">476</span></td>
         <td><span class="cur-pill">USD</span></td>
         <td class="num o-usd"></td><td class="num o-cny"></td><td class="num o-thb"></td>
         <td><a href="https://www.metal.com/flat-products/202501030001" target="_blank">metal.com ↗</a></td>
       </tr>
       <tr data-cur="USD" data-unit="/mt">
-        <td class="prod" onclick="openChart('st_hr2','HRC SMM-GS-HR-002 (FOB Bayuquan)','USD/tonne')"><b>SMM-GS-HR-002</b> · HRC Q235B 3.0×1250×C — FOB Bayuquan <span class="chgpos" style="font-size:11px">0.00%</span> <span class="cicon">📈</span></td>
-        <td class="num"><span class="base" data-k="st_hr2" contenteditable="true">482</span></td>
+        <td class="prod" onclick="openChart('st_hr2','HRC SMM-GS-HR-002 (FOB Bayuquan)','USD/tonne')"><b>SMM-GS-HR-002</b> · HRC Q235B 3.0×1250×C — FOB Bayuquan <span class="chgneg" style="font-size:11px">▼0.21%</span> <span class="cicon">📈</span></td>
+        <td class="num"><span class="base" data-k="st_hr2" contenteditable="true">480</span></td>
         <td><span class="cur-pill">USD</span></td>
         <td class="num o-usd"></td><td class="num o-cny"></td><td class="num o-thb"></td>
         <td><a href="https://www.metal.com/flat-products/202501030002" target="_blank">metal.com ↗</a></td>
       </tr>
       <tr data-cur="USD" data-unit="/mt">
-        <td class="prod" onclick="openChart('st_gz','Galvanised SMM-CG-GZ-056 DX51D+Z80 (Tianjin)','USD/tonne')"><b>SMM-CG-GZ-056</b> · Galvanised Coil DX51D+Z80 1.0×1250×C (Tianjin) <span class="chgpos" style="font-size:11px">0.00%</span> <span class="cicon">📈</span></td>
-        <td class="num"><span class="base" data-k="st_gz" contenteditable="true">609.37</span></td>
+        <td class="prod" onclick="openChart('st_gz','Galvanised SMM-CG-GZ-056 DX51D+Z80 (Tianjin)','USD/tonne')"><b>SMM-CG-GZ-056</b> · Galvanised Coil DX51D+Z80 1.0×1250×C (Tianjin) <span class="chgneg" style="font-size:11px">▼0.54%</span> <span class="cicon">📈</span></td>
+        <td class="num"><span class="base" data-k="st_gz" contenteditable="true">602.62</span></td>
         <td><span class="cur-pill">USD</span></td>
         <td class="num o-usd"></td><td class="num o-cny"></td><td class="num o-thb"></td>
         <td><a href="https://www.metal.com/flat-products/202509160004" target="_blank">metal.com ↗</a></td>
@@ -264,7 +264,7 @@
       </tr>
     </tbody>
   </table>
-  <div class="updt">✓ <b style="color:var(--green)">รอบ 11 ธ.ค. 2026 — SMM การประเมิน Dec 10, 2026</b> (SMM ยังไม่ออกการประเมิน Dec 11) · Slab SL-001 = 462 (0.00% วันต่อวันตาม SMM · เท่ารอบก่อน) · HR-001 Tianjin = 480 (▼0.21% วันต่อวันตาม SMM · −1 จาก 481 รอบก่อน) · HR-002 Bayuquan = 482 (0.00% วันต่อวัน · เท่ารอบก่อน) · GZ-056 = 609.37 (0.00% วันต่อวันตาม SMM · −0.03 · เท่ารอบก่อน) · CA-041 / CR-016 / SB-003 / HS-005 คงค่าเดิม (ไม่ได้อยู่ในรอบอัปเดตนี้)</div>
+  <div class="updt">✓ <b style="color:var(--green)">รอบ 14 ธ.ค. 2026 — SMM การประเมิน Dec 14, 2026</b> · Slab SL-001 = 462 (0.00% วันต่อวันตาม SMM · เท่ารอบก่อน) · HR-001 Tianjin = 476 (▼0.42% วันต่อวันตาม SMM · −2 จาก 478 รอบก่อน) · HR-002 Bayuquan = 480 (▼0.21% วันต่อวัน · −1 จาก 481 รอบก่อน) · GZ-056 = 602.62 (▼0.54% วันต่อวันตาม SMM · −3.29 · จาก 605.91 รอบก่อน) · CA-041 / CR-016 / SB-003 / HS-005 คงค่าเดิม (ไม่ได้อยู่ในรอบอัปเดตนี้)</div>
 
   <!-- ALUMINIUM -->
   <h2><span class="bar"></span>ราคาอะลูมิเนียม (Aluminium)</h2>
@@ -279,15 +279,15 @@
     </thead>
     <tbody>
       <tr data-cur="USD" data-unit="/tonne">
-        <td class="prod" onclick="openChart('lme_al_cash','LME Aluminium (Cash · official offer)','USD/tonne')"><b>LME Aluminium</b> (Cash · official offer) <span class="cur-pill" style="color:#9bf0d0;border-color:#2a5c47">อ้างอิงหลัก</span> <span class="chgpos" style="font-size:11px">▲3.36%</span> <span class="cicon">📈</span></td>
-        <td class="num"><span class="base" data-k="lme_al_cash" contenteditable="true">3,080.00</span></td>
+        <td class="prod" onclick="openChart('lme_al_cash','LME Aluminium (Cash · official offer)','USD/tonne')"><b>LME Aluminium</b> (Cash · official offer) <span class="cur-pill" style="color:#9bf0d0;border-color:#2a5c47">อ้างอิงหลัก</span> <span class="chgpos" style="font-size:11px">0.00%</span> <span class="cicon">📈</span></td>
+        <td class="num"><span class="base" data-k="lme_al_cash" contenteditable="true">2,975.00</span></td>
         <td><span class="cur-pill">USD</span></td>
         <td class="num o-usd"></td><td class="num o-cny"></td><td class="num o-thb"></td>
         <td><a href="https://www.lme.com/metals/non-ferrous/lme-aluminium#Trading+summary" target="_blank">LME ↗</a></td>
       </tr>
       <tr data-cur="USD" data-unit="/tonne">
-        <td class="prod" onclick="openChart('lme_al','LME Aluminium (3-month, closing)','USD/tonne')"><b>LME Aluminium</b> (3-month, closing) <span class="chgneg" style="font-size:11px">▼2.06%</span> <span class="cicon">📈</span></td>
-        <td class="num"><span class="base" data-k="lme_al" contenteditable="true">2,755.00</span></td>
+        <td class="prod" onclick="openChart('lme_al','LME Aluminium (3-month, closing)','USD/tonne')"><b>LME Aluminium</b> (3-month, closing) <span class="chgpos" style="font-size:11px">0.00%</span> <span class="cicon">📈</span></td>
+        <td class="num"><span class="base" data-k="lme_al" contenteditable="true">2,739.00</span></td>
         <td><span class="cur-pill">USD</span></td>
         <td class="num o-usd"></td><td class="num o-cny"></td><td class="num o-thb"></td>
         <td><a href="https://www.lme.com/metals/non-ferrous/lme-aluminium#Overview" target="_blank">LME ↗</a></td>
@@ -315,7 +315,7 @@
       </tr>
     </tbody>
   </table>
-  <div class="updt">✓ <b style="color:var(--green)">LME Aluminium รอบ 11 ธ.ค. 2026 (data valid for 10 Dec 2026)</b> — <b>Cash (offer) 3,080.00 (bid 3,079.50) ▲3.36%</b> จาก 2,980.00 · 3-month closing 2,755.00 ▼2.06% vs รอบก่อน (10 ธ.ค.) · Cash − 3M (official offer 3,080.00 / 2,812.00 = +268.00; vs closing 2,755.00 = +325.00) → ยัง backwardation และกว้างขึ้นมาก (รอบก่อน +169.00 / +167.00) · LME Aluminium Alloy (data valid for 10 Dec 2026): Cash (offer) 2,820.00 (bid 2,810.00) ทรงตัว · 3-month closing 2,820.00 ทรงตัว · SMM A00 คงค่าเดิม (ชุด 25 มิ.ย.)</div>
+  <div class="updt">✓ <b>LME Aluminium รอบ 14 ธ.ค. 2026 — LME ยังแสดง data valid for 11 Dec 2026 (เท่ารอบก่อน)</b> — Cash (offer) 2,975.00 (bid 2,974.50) · 3-month closing 2,739.00 · Cash − 3M (official offer 2,975.00 / 2,757.00 = +218.00; vs closing 2,739.00 = +236.00) → backwardation · LME Aluminium Alloy: หน้า LME ขึ้น “No data exists for the specified date” รอบนี้อ่านไม่ได้ จึงคงค่าเดิม 2,820.00 / 2,820.00 · SMM A00 คงค่าเดิม (ชุด 25 มิ.ย.)</div>
 
   <!-- MAGNESIUM -->
   <h2><span class="bar"></span>ราคาแมกนีเซียม (Magnesium)</h2>
@@ -330,15 +330,15 @@
     </thead>
     <tbody>
       <tr data-cur="CNY" data-unit="/T">
-        <td class="prod" onclick="openChart('mg','Magnesium (China, CFD)','CNY/T')"><b>Magnesium</b> · แมกนีเซียม ตลาดจีน · CFD <span class="chgpos" style="font-size:11px">0.00%</span> <span class="cicon">📈</span></td>
-        <td class="num"><span class="base" data-k="mg" contenteditable="true">16,750.00</span></td>
+        <td class="prod" onclick="openChart('mg','Magnesium (China, CFD)','CNY/T')"><b>Magnesium</b> · แมกนีเซียม ตลาดจีน · CFD <span class="chgpos" style="font-size:11px">▲0.59%</span> <span class="cicon">📈</span></td>
+        <td class="num"><span class="base" data-k="mg" contenteditable="true">16,950.00</span></td>
         <td><span class="cur-pill">CNY</span></td>
         <td class="num o-usd"></td><td class="num o-cny"></td><td class="num o-thb"></td>
         <td><a href="https://tradingeconomics.com/commodity/magnesium" target="_blank">Trading Economics ↗</a></td>
       </tr>
     </tbody>
   </table>
-  <div class="updt">✓ <b style="color:var(--green)">รอบ 11 ธ.ค. 2026 — Trading Economics</b> · <b>Magnesium = 16,750 CNY/T 0.00% (ทรงตัววันต่อวันตาม TE)</b> (Dec 10 · เท่ารอบก่อน · เดือน +3.72% · ปี +0.90%)</div>
+  <div class="updt">✓ <b style="color:var(--green)">รอบ 14 ธ.ค. 2026 — Trading Economics</b> · <b>Magnesium = 16,950 CNY/T ▲0.59% (วันต่อวันตาม TE)</b> (Dec 14 · จาก 16,850 รอบก่อน · เดือน +2.42% · ปี +2.73%)</div>
 
   <!-- IRON ORE -->
   <h2><span class="bar"></span>ราคาแร่เหล็กและถ่านหินโค้ก (Iron Ore &amp; Coking Coal)</h2>
@@ -360,22 +360,22 @@
         <td><a href="https://www.metal.com/iron-ore-price" target="_blank">metal.com ↗</a></td>
       </tr>
       <tr data-cur="USD" data-unit="/MT">
-        <td class="prod" onclick="openChart('ore_fe','Iron Ore 62% Fe CFR Tianjin (CFD)','USD/MT')"><b>Iron Ore</b> 62% Fe CFR Tianjin · CFD <span class="chgneg" style="font-size:11px">▼0.52%</span> <span class="cicon">📈</span></td>
-        <td class="num"><span class="base" data-k="ore_fe" contenteditable="true">90.98</span></td>
+        <td class="prod" onclick="openChart('ore_fe','Iron Ore 62% Fe CFR Tianjin (CFD)','USD/MT')"><b>Iron Ore</b> 62% Fe CFR Tianjin · CFD <span class="chgneg" style="font-size:11px">▼0.65%</span> <span class="cicon">📈</span></td>
+        <td class="num"><span class="base" data-k="ore_fe" contenteditable="true">90.39</span></td>
         <td><span class="cur-pill">USD</span></td>
         <td class="num o-usd"></td><td class="num o-cny"></td><td class="num o-thb"></td>
         <td><a href="https://tradingeconomics.com/commodity/iron-ore" target="_blank">Trading Economics ↗</a></td>
       </tr>
       <tr data-cur="USD" data-unit="/T">
-        <td class="prod" onclick="openChart('coal_coking','Coking Coal (CFD)','USD/T')"><b>Coking Coal</b> · ถ่านหินโค้ก (ใช้ผลิตโค้กถลุงเหล็ก) · CFD <span class="chgpos" style="font-size:11px">0.00%</span> <span class="cicon">📈</span></td>
-        <td class="num"><span class="base" data-k="coal_coking" contenteditable="true">254.25</span></td>
+        <td class="prod" onclick="openChart('coal_coking','Coking Coal (CFD)','USD/T')"><b>Coking Coal</b> · ถ่านหินโค้ก (ใช้ผลิตโค้กถลุงเหล็ก) · CFD <span class="chgpos" style="font-size:11px">▲0.30%</span> <span class="cicon">📈</span></td>
+        <td class="num"><span class="base" data-k="coal_coking" contenteditable="true">255.00</span></td>
         <td><span class="cur-pill">USD</span></td>
         <td class="num o-usd"></td><td class="num o-cny"></td><td class="num o-thb"></td>
         <td><a href="https://tradingeconomics.com/commodity/coking-coal" target="_blank">Trading Economics ↗</a></td>
       </tr>
     </tbody>
   </table>
-  <div class="updt">✓ <b style="color:var(--green)">รอบ 11 ธ.ค. 2026 — Trading Economics</b> · <b>Iron Ore 62% Fe = 90.98 USD/MT ▼0.52% (วันต่อวันตาม TE)</b> (Dec 10 · จาก 91.46 รอบก่อน ▼0.52% · เดือน −1.27% · ปี −14.34%) · <b>Coking Coal = 254.25 USD/T 0.00% (ทรงตัววันต่อวันตาม TE)</b> (Dec 10 · จาก 255.00 รอบก่อน ▼0.29% · เดือน +0.30% · ปี +22.68%) · PB Fines คงค่าเดิม</div>
+  <div class="updt">✓ <b>รอบ 14 ธ.ค. 2026 — Trading Economics ยังแสดงชุด Dec 11 (เท่ารอบก่อน)</b> · Iron Ore 62% Fe = 90.39 USD/MT ▼0.65% (วันต่อวันตาม TE ของ Dec 11 · เดือน −1.32% · ปี −14.77%) · Coking Coal = 255.00 USD/T ▲0.30% (วันต่อวันตาม TE ของ Dec 11 · เดือน +0.79% · ปี +22.60%) · PB Fines คงค่าเดิม</div>
 
   <!-- CRUDE OIL -->
   <h2><span class="bar"></span>ราคาน้ำมันดิบ (Crude Oil — WTI)</h2>
@@ -406,59 +406,67 @@
 
     <div class="news" style="border-left-color:var(--green)">
       <div class="tags"><span class="tag zinc">Zinc ingot</span><span class="tag">LME</span><span class="tag">SHFE</span></div>
-      <h3>11 ธ.ค. — LME zinc ร่วง 2.33% ปิด 3,464.5 ดอลลาร์/ตัน ตลาดยังกังวลดอกเบี้ยขาขึ้น</h3>
-      <p>บันทึกประชุมเช้าของ SMM ระบุว่า LME zinc เปิดที่ 3,559.5 ดอลลาร์/ตัน แล้วไหลลงตลอดคืนจนแตะ 3,455 ก่อนปิดที่ 3,464.5 ดอลลาร์/ตัน ลดลง 82.5 ดอลลาร์ · สัญญา SHFE zinc 2701 ปิด 23,405 หยวน/ตัน ลดลง 1.31%</p>
-      <div class="foot">SMM · <a href="https://news.metal.com/newscontent/QRTED24HWCKUZ7SS4Q4TWZGU5M4T2KO4RBOGCWI-market-rate-hike-expectations-persist-lme-zinc-pulls-back-mom-smm-zinc-morning-meeting-summary" target="_blank">อ่านต่อ ↗</a></div>
+      <h3>14 ธ.ค. — LME Zinc ดีดกลับปิด 3,505.5 ดอลลาร์/ตัน (+1.18%) หลังฝั่งขายลดสถานะ</h3>
+      <p>บันทึกประชุมเช้าของ SMM ระบุว่าวันศุกร์ LME zinc ลงไปต่ำสุด 3,438 ก่อนฟื้นและปิดที่ 3,505.5 ดอลลาร์/ตัน ขณะที่ open interest ลดลง 11,665 ล็อต · SHFE zinc สัญญา 2701 ปิด 23,485 หยวน/ตัน (+0.28%) · ราคาที่อ่อนลงทำให้ปลายน้ำเข้าซื้อ ผู้ค้าในจีนตะวันออกจึงขยับพรีเมียมสปอตขึ้น</p>
+      <div class="foot">SMM · <a href="https://news.metal.com/newscontent/O7WEGNGFUOV3LFXCMM724JVFVTBKZZPFH4Z3G2I-bears-exit-lme-zinc-rebounds-from-lows-smm-morning-meeting-minutes" target="_blank">อ่านต่อ ↗</a></div>
     </div>
 
     <div class="news" style="border-left-color:var(--green)">
       <div class="tags"><span class="tag zinc">Zinc ingot</span><span class="tag">Guangdong</span><span class="tag">Inventory</span></div>
-      <h3>10 ธ.ค. — สต็อกสังกะสีกวางตุ้งลดต่อ พรีเมียมสปอตอยู่ที่ 320–440 หยวน/ตัน</h3>
-      <p>SMM รายงานว่าสังกะสี 0# ในกวางตุ้งซื้อขายที่ 23,850–24,395 หยวน/ตัน แบรนด์หลักเสนอพรีเมียม 320–440 หยวน/ตันเทียบสัญญา 2701 และแพงกว่าสปอตเซี่ยงไฮ้ 105 หยวน/ตัน · สต็อกในภูมิภาคลดลงต่อเนื่อง ผู้ค้ายืนราคา แต่ความต้องการปลายทางยังกลาง ๆ จึงจำกัดการขึ้นของพรีเมียม</p>
-      <div class="foot">SMM · <a href="https://news.metal.com/newscontent/WKZI2KKIWQD4SWJHUKNKBHM6WMFQEIJZDQ7CSIQ-guangdong-zinc-regional-inventory-continues-to-decline-premiums-keep-rising-smm-midday-review" target="_blank">อ่านต่อ ↗</a></div>
-    </div>
-
-    <div class="news" style="border-left-color:var(--green)">
-      <div class="tags"><span class="tag zinc">Zinc ingot</span><span class="tag">Glencore</span><span class="tag">Supply</span></div>
-      <h3>10 ธ.ค. — Glencore คาดผลผลิตสังกะสีของตัวเองเพิ่มราว 30% ภายในปี 2030</h3>
-      <p>SMM รายงานว่า Glencore แจ้งนักลงทุนเมื่อ 7 ธ.ค. ว่าผลผลิตสังกะสีจะเพิ่มจาก 720,000–740,000 ตันในปี 2026 เป็นราว 945,000 ตันในปี 2030 · ตัวขับหลักคือเหมืองเปิด Black Star ที่ Mount Isa ออสเตรเลีย ซึ่งอยู่ในขั้นศึกษาความเป็นไปได้ และจะตัดสินใจลงทุนขั้นสุดท้ายครึ่งหลังปี 2027</p>
-      <div class="foot">SMM · <a href="https://news.metal.com/newscontent/HHGHQEFYGRWTCCTKORIISKCONJ6ANFWX5BMLURA-glencore-forecasts-30-zinc-production-increase-by-2030-driven-by-australian-black-star-mine-expansion" target="_blank">อ่านต่อ ↗</a></div>
-    </div>
-
-    <div class="news" style="border-left-color:#7aa2ff">
-      <div class="tags"><span class="tag steel">Hot roll</span><span class="tag">China</span><span class="tag">Steel</span></div>
-      <h3>10 ธ.ค. — HRC จีนแกว่งอ่อน สัญญาหลักปิด 3,139 หยวน (−0.7%) ลักษณะนอกฤดูกาลเริ่มชัด</h3>
-      <p>รายงานเหล็กแผ่นรายวันของ SMM ระบุว่าผลผลิต HRC ฟื้นขึ้น 20,100 ตันจากสัปดาห์ก่อน ขณะที่ซื้อขายสปอตซบและผู้ใช้ปลายทางซื้อเท่าที่จำเป็น · ผลผลิตน้ำเหล็กเฉลี่ยรายวันลดลง 9,600 ตัน และยังไม่เห็นการสะสมวัตถุดิบช่วงฤดูหนาว แรงหนุนด้านต้นทุนจึงยังอ่อน</p>
-      <div class="foot">SMM · <a href="https://news.metal.com/newscontent/4EBTBQ2L4A3PXFN6462AB4UERURTMUHABIN5X4I-smm-sheets-plates-daily-review-sheets-plates-to-consolidate-on-a-subdued-note-in-the-near-term" target="_blank">อ่านต่อ ↗</a></div>
-    </div>
-
-    <div class="news" style="border-left-color:#7aa2ff">
-      <div class="tags"><span class="tag steel">Hot roll</span><span class="tag">Indonesia</span><span class="tag">Vietnam</span></div>
-      <h3>10 ธ.ค. — HRC อินโดนีเซียถูกกว่าอินเดียราว 40 ดอลลาร์/ตันในตลาดเวียดนาม</h3>
-      <p>SMM รายงานว่าเวียดนามนำเข้า HRC จากอาเซียนเพิ่ม 46.73% เป็น 1.77 ล้านตันใน 10 เดือนแรกของปี 2026 และอินโดนีเซียขึ้นเป็นผู้ขายอันดับสองตั้งแต่ ก.ย. · HRC SAE1006 ของอินเดียเสนอที่ 570–575 ดอลลาร์/ตัน CFR สูงกว่าของอินโดนีเซียเกรดเดียวกันราว 40 ดอลลาร์</p>
-      <div class="foot">SMM · <a href="https://news.metal.com/newscontent/U3JLYCEZXZLEDBJXCB5G5X7BFWQPPFP4M54SN2Q-smm-steel-indonesia-maintains-its-price-advantage-over-indian-hrc-in-vietnam" target="_blank">อ่านต่อ ↗</a></div>
-    </div>
-
-    <div class="news" style="border-left-color:#7aa2ff">
-      <div class="tags"><span class="tag steel">Steel</span><span class="tag">India</span><span class="tag">Import</span></div>
-      <h3>10 ธ.ค. — อินเดียนำเข้าเหล็กเพิ่ม 72.5% ใน พ.ย. ขณะที่ส่งออกลดลง 59.5%</h3>
-      <p>SMM (อ้าง satthep.net) รายงานว่าอินเดียนำเข้าเหล็ก 730,000 ตันใน พ.ย. 2026 และส่งออกเหลือ 300,000 ตัน เพราะอุปทานในประเทศโตไม่ทันความต้องการ · การบริโภคเหล็กสำเร็จรูปโต 7.8% เป็น 14 ล้านตัน สูงกว่าผลผลิตที่ 13.7 ล้านตัน</p>
-      <div class="foot">SMM / satthep.net · <a href="https://news.metal.com/newscontent/3GZJM6DX7E3AVWQ3YZR262EUZOJ5SHSIM2G2Z5A-smm-steel-india-imports-more-steel-and-exports-less-as-demand-outpaces-supply" target="_blank">อ่านต่อ ↗</a></div>
+      <h3>14 ธ.ค. — สังกะสีกวางตุ้ง: สต็อกต่ำกว่า 6,000 ตัน พรีเมียมสปอตขึ้นเป็น 320–380 หยวน/ตัน</h3>
+      <p>SMM รายงานว่าสังกะสี 0# ในกวางตุ้งซื้อขายที่ 23,685–24,000 หยวน/ตัน พรีเมียม 320–380 หยวน/ตันเทียบสัญญา 2701 และแพงกว่าสปอตเซี่ยงไฮ้ 115 หยวน/ตัน · มีของเข้าช่วงสุดสัปดาห์แต่สต็อกรวมยังต่ำ ผู้ค้ายืนราคา ส่วนปลายน้ำซื้อเท่าที่จำเป็น · บันทึกประชุมเช้าวันเดียวกันระบุสต็อกกวางตุ้งต่ำกว่า 6,000 ตัน</p>
+      <div class="foot">SMM · <a href="https://news.metal.com/newscontent/4HRDIEADM67C5YYLBKLDHDI2F6J7CHI5YGAC65Q-guangdong-zinc-quotes-remain-firm-guangdong-premium-rises-smm-midday-review" target="_blank">อ่านต่อ ↗</a></div>
     </div>
 
     <div class="news" style="border-left-color:var(--amber)">
-      <div class="tags"><span class="tag steel">Iron ore</span><span class="tag">FMG</span><span class="tag">China</span></div>
-      <h3>11 ธ.ค. — ข่าวลือปิดเหมือง Cloudbreak ยังไม่ยืนยัน แร่เหล็กคืนกำไรบางส่วน</h3>
-      <p>SMM รายงานว่าฟิวเจอร์สแร่เหล็กพุ่งช่วงท้ายวันก่อนหน้าจากข่าวลือว่าเหมือง Cloudbreak ของ FMG (กำลังผลิตราว 40 ล้านตัน/ปี) อาจปิด แต่วันนี้ยังไม่มีการยืนยัน ราคาจึงย่อลง · ผลผลิตน้ำเหล็กอยู่ระดับต่ำสุดของปี โรงเหล็กซื้อเท่าที่จำเป็น และการสะสมสต็อกฤดูหนาวยังไม่เริ่มจริงจัง</p>
-      <div class="foot">SMM · <a href="https://news.metal.com/newscontent/4KPZE3TNH4DNG5VUJTDBZKETL3WC25ZCSMK3VPI-smm-iron-ore-unconfirmed-cloudbreak-closure-rumour-fades-iron-ore-pares-gains" target="_blank">อ่านต่อ ↗</a></div>
+      <div class="tags"><span class="tag ad">AD/Anti-dumping</span><span class="tag">Indonesia</span><span class="tag steel">Hot roll</span></div>
+      <h3>14 ธ.ค. — KADI อินโดนีเซียเสนอต่ออายุ AD เหล็ก HRC เจืออัลลอยจากจีนอีก 5 ปี</h3>
+      <p>SMM รายงานว่าคณะกรรมการ AD ของอินโดนีเซีย (KADI) เสนอให้ต่ออายุอากร AD กับ HRC เจือโบรอนจากจีน (HS ex 7225.30.90) · อัตราที่เสนอ 4.2%–39.1% สำหรับผู้ส่งออกที่ระบุชื่อ และ 50.2% สำหรับผู้ผลิตจีนรายอื่น โดยอัตราสูงสุด 39.1% เป็นของกลุ่ม Shagang · มีผล 5 ปีนับจากวันออกกฎ</p>
+      <div class="foot">SMM · <a href="https://news.metal.com/newscontent/72656Q5NNB3WRH27UMIF3FW7NFHFELAXJ44B73Q-smm-steel-indonesias-kadi-recommends-extending-anti-dumping-duties-on-chinese-alloy-hrc-for-five-years" target="_blank">อ่านต่อ ↗</a></div>
     </div>
 
     <div class="news" style="border-left-color:#7aa2ff">
-      <div class="tags"><span class="tag alu">Aluminium</span><span class="tag">LME</span><span class="tag">SHFE</span></div>
-      <h3>11 ธ.ค. — อะลูมิเนียมหลุดแนวรับ LME ปิด 2,755 ดอลลาร์/ตัน (−2.06%) SHFE −2.12%</h3>
-      <p>บันทึกประชุมเช้าของ SMM ระบุว่า SHFE aluminium ปิด 19,380 หยวน/ตัน ลดลง 420 หยวน หลุดเส้นค่าเฉลี่ยระยะสั้น และ LME aluminium ปิด 2,755 ดอลลาร์/ตัน · SMM ให้กรอบซื้อขายหลักของ SHFE ที่ 19,000–20,000 หยวน/ตัน ท่ามกลางความกังวลดอกเบี้ยขาขึ้นหลังหุ้นสหรัฐร่วง</p>
-      <div class="foot">SMM · <a href="https://news.metal.com/newscontent/NZ5JRK4KOXXEMPZLI6RUI2UQ75RJPUEYZ3F3QMA-us-stocks-plunge-as-rate-hike-expectations-rise-aluminum-prices-break-down-with-center-shifting-lower-smm-aluminum-morning-meeting-minutes" target="_blank">อ่านต่อ ↗</a></div>
+      <div class="tags"><span class="tag steel">Galvanized</span><span class="tag">Baosteel</span><span class="tag">Steel</span></div>
+      <h3>14 ธ.ค. — Baosteel คงราคาฐานเดือน ม.ค. 2027 ทุกกลุ่ม ทั้ง HRC, CRC และเหล็กชุบสังกะสี</h3>
+      <p>ประกาศราคาขายในประเทศเดือน ม.ค. 2027 ของ Baosteel คงราคาฐานจากเดือน ธ.ค. ทุกผลิตภัณฑ์หลัก ได้แก่ hot-rolled, แผ่นหนา, cold-rolled, hot-dip galvanized, สังกะสี-อะลูมิเนียม-แมกนีเซียม, galvalume และ color-coated · ส่วน surcharge ของอัลลอยและชั้นเคลือบให้ดูในใบราคา</p>
+      <div class="foot">SMM · <a href="https://news.metal.com/newscontent/FUVM2AQTYFU66MGENVOOMEZ7UC6QMN3DDTFCFCQ-baosteel-announcement-on-adjusting-china-futures-selling-prices-of-sheets-plates-for-january-2027" target="_blank">อ่านต่อ ↗</a></div>
     </div>
+
+    <div class="news" style="border-left-color:#7aa2ff">
+      <div class="tags"><span class="tag steel">Hot roll</span><span class="tag">Thailand</span><span class="tag">Steel</span></div>
+      <h3>14 ธ.ค. — G Steel / G J Steel (เครือ Nippon Steel ในไทย) เดินสาย HRC ใหม่ ชูจุดขายคาร์บอนต่ำ</h3>
+      <p>SMM รายงานว่าทั้งสองบริษัทวางตัวเป็นผู้ผลิต HRC คาร์บอนต่ำรายแรกของไทย ใช้เตา EAF กำลังผลิตรวม 3.30 ล้านตัน/ปี · G Steel ติดตั้งเครื่อง skin pass ใหม่ ส่วน G J Steel เริ่มผลิต HRC pickled & oiled เชิงพาณิชย์ เจาะกลุ่มยานยนต์ เฟอร์นิเจอร์ และท่อเหล็ก ทั้งตลาดในประเทศและส่งออก</p>
+      <div class="foot">SMM · <a href="https://news.metal.com/newscontent/SAEBWWKI5EDZZICYJCF4KHGGLGPYELN27EO5O2Q-smm-steel-nippon-steels-thai-units-commission-new-hrc-lines-target-low-carbon-leadership" target="_blank">อ่านต่อ ↗</a></div>
+    </div>
+
+    <div class="news" style="border-left-color:#7aa2ff">
+      <div class="tags"><span class="tag steel">Hot roll</span><span class="tag">Vietnam</span><span class="tag">ASEAN</span></div>
+      <h3>12 ธ.ค. — ผู้ซื้อเวียดนามไม่รับราคา HRC อินโดนีเซียที่สูงขึ้น ราคา ASEAN ทรงที่ 532 ดอลลาร์/ตัน CFR</h3>
+      <p>SMM รายงานว่าผู้ขาย HRC อินโดนีเซียเสนอ 534–535 ดอลลาร์/ตัน CFR เวียดนาม ส่งมอบ ก.พ. 2027 แต่ผู้ซื้อไม่ยอมจ่ายเกิน 533 ดอลลาร์ · ผู้ซื้อยังระวังเพราะดีมานด์ปลายน้ำอ่อนและสต็อกในประเทศสูง และเพิ่งซื้อจากโรงในประเทศไปเมื่อสัปดาห์ก่อน</p>
+      <div class="foot">SMM · <a href="https://news.metal.com/newscontent/LVPFTUQBCLJILWVQ6VT2F4W65OAPM43XCEC3JQA-smm-steel-vietnam-buyers-reject-higher-indonesian-hrc-prices" target="_blank">อ่านต่อ ↗</a></div>
+    </div>
+
+    <div class="news" style="border-left-color:#7aa2ff">
+      <div class="tags"><span class="tag steel">US</span><span class="tag">Steel</span><span class="tag">Import</span></div>
+      <h3>12 ธ.ค. — นำเข้าเหล็กสหรัฐ 11 เดือนลดลง 3% เวียดนามติด 5 อันดับแรกของใบขออนุญาตนำเข้า</h3>
+      <p>SMM อ้างข้อมูล steel.org ว่าเวียดนามมีใบขออนุญาตนำเข้าเหล็กเข้าสหรัฐ 153,000 net ton ลดลง 41% ส่วนเกาหลีใต้นำที่ 334,000 net ton · รวม 11 เดือนแรกของปี 2026 การนำเข้าเหล็กของสหรัฐลดลง 3% และเหล็กสำเร็จรูปลดลง 5% · ส่วนแบ่งตลาดของเหล็กสำเร็จรูปนำเข้าอยู่ที่ 19% ในเดือน พ.ย.</p>
+      <div class="foot">SMM · <a href="https://news.metal.com/newscontent/ERH5SJFZZOYUEQF2GP3DAG3RB3VW4RK2QIVR6BI-smm-steel-vietnam-among-top-5-countries-by-us-steel-import-permit-volume-in-january---november" target="_blank">อ่านต่อ ↗</a></div>
+    </div>
+
+    <div class="news" style="border-left-color:var(--amber)">
+      <div class="tags"><span class="tag steel">Iron ore</span><span class="tag">China</span><span class="tag">Port stock</span></div>
+      <h3>14 ธ.ค. — แร่เหล็ก: สต็อก 35 ท่าเรือจีน 156.25 ล้านตัน โรงเหล็กเริ่มสอบถามราคามากขึ้น</h3>
+      <p>SMM ระบุว่ากำไรเฉลี่ยของแร่เหล็กนำเข้าติดลบมากขึ้นเป็น −4.76 หยวน/ตัน จากราคาสปอตที่ท่าเรือลดลง · สต็อกที่ 35 ท่าเรือหลัก ณ 11 ธ.ค. เพิ่ม 190,000 ตันจากสัปดาห์ก่อน และปริมาณออกจากท่าเฉลี่ยลดเหลือ 2.968 ล้านตัน/วัน · SMM มองราคาแกว่งในกรอบระยะสั้น ให้ติดตามการเติมสต็อกฤดูหนาวของโรงเหล็ก</p>
+      <div class="foot">SMM · <a href="https://news.metal.com/newscontent/SQCKD4ICEMHSM7VGOKFS6QOF2XZQEPC4GFSIACI-fed-rate-hike-removes-overhang-as-mill-inquiries-pick-up" target="_blank">อ่านต่อ ↗</a></div>
+    </div>
+
+    <div class="news" style="border-left-color:#7aa2ff">
+      <div class="tags"><span class="tag alu">Aluminium</span><span class="tag">China</span><span class="tag">SHFE</span></div>
+      <h3>14 ธ.ค. — อะลูมิเนียม SHFE พุ่งแล้วร่วงแรง พรีเมียมสปอตจีนตะวันออกหยุดลงที่ราว 620 หยวน/ตัน</h3>
+      <p>รีวิวเที่ยงของ SMM ระบุว่าสัญญา SHFE 2701 ดีดขึ้นช่วงเปิดแล้วร่วงเร็วก่อนแกว่งที่ระดับต่ำ · สปอตจีนตะวันออกเสนอพรีเมียม 610–630 หยวน/ตัน ผู้ขายยืนราคามากขึ้นและของราคาต่ำลดลง · การทำ hedge ของปลายน้ำและผู้ค้าลดลง ตลาดกังวลมากขึ้น การซื้อขายโดยรวมยังซบและเป็นการซื้อเท่าที่จำเป็น</p>
+      <div class="foot">SMM · <a href="https://news.metal.com/newscontent/C4S5ZANDCVXFLW3W72FQVHTZ5SRABKNS223OMDY-shfe-aluminum-retreats-after-rapid-rise-spot-premiums-halt-losses-and-steady-smm-spot-aluminum-midday-review" target="_blank">อ่านต่อ ↗</a></div>
+    </div>
+
 
   </div>
 
@@ -604,7 +612,9 @@
     "2026-12-03":{fx_usd:34.1264,fx_eur:37.2335,fx_cny:5.1477,fx_usdcny:6.6294,lme_zn:3548.00,lme_zn_cash:3711.00,smm_zn:3638.62,st_slab:462,st_hr1:484,st_hr2:484,st_gz:613.58,st_ca:578.68,st_cr:508.3,oil_wti:76.53,lme_al:2836.00,lme_al_cash:2961.00,lme_al_alloy:2820.00,lme_al_alloy_cash:2820.00,smm_al:3348.18,ore_pb:101.84,ore_fe:91.95,st_sq_bil:474,st_scrap:373.65,coal_coking:251.00,mg:16950.00},
     "2026-12-07":{fx_usd:34.0762,fx_eur:36.9863,fx_cny:5.1482,fx_usdcny:6.6191,lme_zn:3555.50,lme_zn_cash:3538.50,smm_zn:3606.96,st_slab:462,st_hr1:482,st_hr2:483,st_gz:613.18,st_ca:578.68,st_cr:508.3,oil_wti:76.53,lme_al:2849.00,lme_al_cash:2997.50,lme_al_alloy:2820.00,lme_al_alloy_cash:2820.00,smm_al:3348.18,ore_pb:101.84,ore_fe:92.20,st_sq_bil:474,st_scrap:373.65,coal_coking:253.00,mg:16950.00},
     "2026-12-10":{fx_usd:34.0318,fx_eur:37.0480,fx_cny:5.1198,fx_usdcny:6.6471,lme_zn:3548.50,lme_zn_cash:3503.50,smm_zn:3568.43,st_slab:462,st_hr1:481,st_hr2:482,st_gz:609.37,st_ca:578.68,st_cr:508.3,oil_wti:76.53,lme_al:2813.00,lme_al_cash:2980.00,lme_al_alloy:2820.00,lme_al_alloy_cash:2820.00,smm_al:3348.18,ore_pb:101.84,ore_fe:91.46,st_sq_bil:474,st_scrap:373.65,coal_coking:255.00,mg:16750.00},
-    "2026-12-11":{fx_usd:34.0318,fx_eur:37.0480,fx_cny:5.1198,fx_usdcny:6.6471,lme_zn:3457.00,lme_zn_cash:3550.00,smm_zn:3568.43,st_slab:462,st_hr1:480,st_hr2:482,st_gz:609.37,st_ca:578.68,st_cr:508.3,oil_wti:76.53,lme_al:2755.00,lme_al_cash:3080.00,lme_al_alloy:2820.00,lme_al_alloy_cash:2820.00,smm_al:3348.18,ore_pb:101.84,ore_fe:90.98,st_sq_bil:474,st_scrap:373.65,coal_coking:254.25,mg:16750.00}
+    "2026-12-11":{fx_usd:34.0318,fx_eur:37.0480,fx_cny:5.1198,fx_usdcny:6.6471,lme_zn:3457.00,lme_zn_cash:3550.00,smm_zn:3568.43,st_slab:462,st_hr1:480,st_hr2:482,st_gz:609.37,st_ca:578.68,st_cr:508.3,oil_wti:76.53,lme_al:2755.00,lme_al_cash:3080.00,lme_al_alloy:2820.00,lme_al_alloy_cash:2820.00,smm_al:3348.18,ore_pb:101.84,ore_fe:90.98,st_sq_bil:474,st_scrap:373.65,coal_coking:254.25,mg:16750.00},
+    "2026-12-12":{fx_usd:34.1792,fx_eur:36.9618,fx_cny:5.1394,fx_usdcny:6.6504,lme_zn:3476.50,lme_zn_cash:3495.00,smm_zn:3525.95,st_slab:462,st_hr1:478,st_hr2:481,st_gz:605.91,st_ca:578.68,st_cr:508.3,oil_wti:76.53,lme_al:2739.00,lme_al_cash:2975.00,lme_al_alloy:2820.00,lme_al_alloy_cash:2820.00,smm_al:3348.18,ore_pb:101.84,ore_fe:90.39,st_sq_bil:474,st_scrap:373.65,coal_coking:255.00,mg:16850.00},
+    "2026-12-14":{fx_usd:34.1792,fx_eur:36.9618,fx_cny:5.1394,fx_usdcny:6.6504,lme_zn:3476.50,lme_zn_cash:3495.00,smm_zn:3540.00,st_slab:462,st_hr1:476,st_hr2:480,st_gz:602.62,st_ca:578.68,st_cr:508.3,oil_wti:76.53,lme_al:2739.00,lme_al_cash:2975.00,lme_al_alloy:2820.00,lme_al_alloy_cash:2820.00,smm_al:3348.18,ore_pb:101.84,ore_fe:90.39,st_sq_bil:474,st_scrap:373.65,coal_coking:255.00,mg:16950.00}
   };
 
   function num(s){ return parseFloat(String(s).replace(/[^0-9.\-]/g,"")); }
